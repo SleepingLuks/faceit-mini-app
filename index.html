@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15131f">
+  <title>VORTEX Esports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="./api-config.js"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#16142a;--panel:rgba(31,28,52,.66);--line:rgba(125,105,195,.28);--muted:#8f8bad;--white:#f1eff9;--violet:#7a4fc0;--lc:#8f86b8;--lcr:143,134,184;--a:0deg;--f:0deg}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{background:var(--bg)}
+    body{margin:0;background:radial-gradient(ellipse 90% 55% at 50% 0,#221d40 0,transparent 70%),radial-gradient(ellipse 80% 50% at 50% 100%,#1d1838 0,transparent 70%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+    /* crystal facets */
+    .bg{position:fixed;z-index:0;pointer-events:none}
+    .bg svg{display:block;width:100%;height:auto}
+    .bg-tr{top:0;right:0;width:min(80vw,640px);-webkit-mask-image:radial-gradient(ellipse 88% 92% at 100% 0,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 88% 92% at 100% 0,#000 30%,transparent 100%)}
+    .bg-bl{left:0;bottom:0;width:min(70vw,520px);-webkit-mask-image:radial-gradient(ellipse 90% 90% at 0 100%,#000 28%,transparent 100%);mask-image:radial-gradient(ellipse 90% 90% at 0 100%,#000 28%,transparent 100%)}
+    .bg-br{right:0;bottom:0;width:min(60vw,440px);opacity:.55;-webkit-mask-image:radial-gradient(ellipse 90% 90% at 100% 100%,#000 25%,transparent 100%);mask-image:radial-gradient(ellipse 90% 90% at 100% 100%,#000 25%,transparent 100%)}
+    .wrap{position:relative;z-index:1;width:min(100%,1000px);margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+    /* header */
+    header{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgba(140,120,205,.18)}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .mark svg{display:block;width:46px;height:42px;filter:drop-shadow(0 0 7px rgba(150,90,255,.6))}
+    .brand-text{line-height:1}
+    .brand-text b{display:block;font-size:26px;font-weight:800;letter-spacing:.01em;color:#aaa6c7}
+    .brand-text span{display:block;font-size:19px;font-weight:800;color:#6f4fa8;margin-top:2px}
+    .tagline{display:none;align-self:stretch;align-items:center;border-left:1px solid rgba(140,125,200,.3);padding-left:22px;margin-left:8px;color:#5f6b98;font-weight:700;letter-spacing:.07em;font-size:14px}
+    .status{margin-left:auto;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:16px;background:rgba(36,48,68,.55);border:1px solid rgba(80,125,145,.38);color:#3fd9a8;font-weight:800;letter-spacing:.08em;font-size:12px;white-space:nowrap}
+    .status i{width:10px;height:10px;border-radius:50%;background:#2fe36b;box-shadow:0 0 9px #2fe36b}
+    /* profile card */
+    .profile{position:relative;display:grid;grid-template-columns:68px minmax(0,1fr) 84px;grid-template-areas:"avatar info ring" "bar bar bar";gap:14px;align-items:center;padding:16px;border-radius:22px;background:linear-gradient(120deg,rgba(33,30,54,.84),rgba(24,22,42,.76));box-shadow:0 0 30px rgba(110,70,200,.15);margin-bottom:12px}
+    .profile:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(90deg,#46608f 0,#6b45b8 35%,#b266c9 72%,#c9a6f2 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;opacity:.85}
+    .avatar{grid-area:avatar;width:68px;height:68px;border-radius:50%;padding:3px;background:linear-gradient(145deg,#9a6cf0,#3a2a78);box-shadow:0 0 0 3px rgba(120,80,210,.16),0 0 22px rgba(130,80,230,.45)}
+    #avatar-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#1c2bd0,#0a0e50);display:grid;place-items:center}
+    #avatar-inner img{width:100%;height:100%;object-fit:cover;display:block}
+    #avatar-inner span{font-weight:800;font-size:26px;color:#cfd6ff}
+    .info{grid-area:info;min-width:0}
+    .idline{display:flex;align-items:center;gap:8px;min-width:0;margin-bottom:5px}
+    .tag{font-size:9px;font-weight:800;letter-spacing:.14em;color:#b99cf5;border:1px solid rgba(150,115,230,.4);border-radius:99px;padding:3px 8px;flex:none}
+    .hint{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+    .player{font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
+    .elo-pill{display:inline-block;margin-top:8px;padding:5px 13px;border-radius:99px;border:1px solid rgba(140,110,215,.3);background:rgba(38,32,62,.62);font-weight:800;font-size:15px;white-space:nowrap;background-image:linear-gradient(90deg,#8a50d4,#d0466e);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+    .elo-pill:before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(38,32,62,.62);z-index:-1}
+    .prog{grid-area:bar}
+    .prog-label{font-size:11px;color:#9b97b9;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+    .bar{height:18px;border-radius:99px;padding:3px;background:rgba(18,15,32,.9);border:2px solid rgba(195,155,255,.55);box-shadow:0 0 14px rgba(150,100,255,.38),inset 0 0 8px rgba(0,0,0,.5)}
+    .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5a3aa6,#a33a8c 58%,var(--lc));transition:width 1.4s cubic-bezier(.22,.8,.25,1)}
+    /* level ring */
+    .ringwrap{grid-area:ring;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+    .ring{--rs:76px;--rt:8px;position:relative;width:var(--rs);height:var(--rs);flex:none}
+    .ring .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(var(--lcr),.16),rgba(22,10,22,.92) 72%);box-shadow:0 0 calc(var(--rs)*.26) rgba(var(--lcr),.36),inset 0 0 calc(var(--rs)*.18) rgba(var(--lcr),.34)}
+    .ring .track,.ring .arc,.ring .arcglow{position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - var(--rt) - 1px),#000 calc(100% - var(--rt)),#000 calc(100% - 1px),transparent 100%);mask:radial-gradient(circle closest-side,transparent calc(100% - var(--rt) - 1px),#000 calc(100% - var(--rt)),#000 calc(100% - 1px),transparent 100%)}
+    .ring .track{background:rgba(var(--lcr),.2)}
+    .ring .arc,.ring .arcglow{background:conic-gradient(from 0deg,transparent 0deg,var(--lc) var(--f),var(--lc) calc(var(--a) - var(--f)),transparent var(--a),transparent 360deg)}
+    .ring .arcglow{filter:blur(calc(var(--rs)*.035));opacity:.95;transform:scale(1.02)}
+    .ring .num{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rs)*.36);color:var(--lc);text-shadow:0 0 calc(var(--rs)*.12) rgba(var(--lcr),.65)}
+    .lvl{font-weight:800;font-size:12px;letter-spacing:.02em;color:var(--lc)}
+    .next{font-size:9px;color:#8f8bad;font-weight:700;letter-spacing:.03em;white-space:nowrap;margin-top:-3px}
+    /* stats */
+    .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:6px}
+    .stat{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+    .stat-top{display:flex;align-items:center;gap:10px;min-height:34px}
+    .stat svg{width:30px;height:30px;flex:none;filter:drop-shadow(0 0 5px rgba(140,90,230,.35))}
+    .stat small{color:#9b97b9;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;line-height:1.15}
+    .stat b{font-size:32px;font-weight:800;color:var(--violet);letter-spacing:-.02em;line-height:1.1}
+    /* sections & lists */
+    [hidden]{display:none!important}
+    .eyebrow{color:#b99cf5;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin:6px 0 2px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}.section-title h2{font-size:13px;margin:0;letter-spacing:.06em;color:#d9d5ee}.section-title span{font-size:10px;color:var(--muted);letter-spacing:.12em}
+    .empty{background:var(--panel);border:1px dashed rgba(125,105,195,.4);border-radius:16px;padding:20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}.empty strong{display:block;color:#e2dff2;font-size:13px;margin-bottom:5px}
+    .list{display:grid;gap:8px}
+    .rowcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .rowcard strong{display:block;font-size:12px}.rowcard small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+    .rowvalue{text-align:right;font-size:12px;font-weight:800;white-space:nowrap}.positive{color:#5fe0a0}.negative{color:#ff6e86}
+    /* nav */
+    nav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;padding:8px;border-radius:20px;background:rgba(24,21,42,.82);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+    button.navitem{font-family:inherit;cursor:pointer;min-height:56px;border:1px solid transparent;background:transparent;border-radius:14px;padding:8px;text-align:center;color:#a9a5c6;font-size:11px;font-weight:700}
+    .navitem i{display:block;font-style:normal;font-size:18px;margin-bottom:4px}
+    .navitem.active{border-color:rgba(160,120,240,.55);background:linear-gradient(160deg,rgba(110,68,200,.38),rgba(60,36,110,.4));color:#fff;box-shadow:0 0 14px rgba(130,80,230,.25)}
+    .api-note{font-size:10px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5}
+    .foot{text-align:center;margin-top:18px;font-weight:800;font-size:19px;letter-spacing:.02em;color:#cbc8e0}.foot span{color:var(--violet)}.foot small{display:block;margin-top:6px;font-size:9px;font-weight:600;letter-spacing:.1em;color:#6d6a86}
+    @media(min-width:420px){.stat b{font-size:36px}.player{font-size:23px}}
+    @media(min-width:640px){
+      .wrap{padding-left:28px;padding-right:28px}
+      header{gap:16px;padding-bottom:18px;margin-bottom:22px}.mark svg{width:64px;height:58px}.brand-text b{font-size:38px}.brand-text span{font-size:27px}.tagline{display:flex}.status{padding:11px 20px;font-size:15px}.status i{width:12px;height:12px}
+      .profile{grid-template-columns:150px minmax(0,1fr) 190px;grid-template-areas:"avatar info ring" "avatar bar ring";gap:14px 30px;padding:26px 30px;margin-bottom:18px}
+      .avatar{width:150px;height:150px;padding:4px}#avatar-inner span{font-size:56px}
+      .tag{font-size:10px}.hint{font-size:12px}.player{font-size:34px}.elo-pill{font-size:24px;padding:7px 20px;margin-top:10px}
+      .prog-label{font-size:14px}.bar{height:34px;padding:4px}
+      .ring{--rs:176px;--rt:16px}.lvl{font-size:21px}.next{font-size:13px}.ringwrap{gap:8px}
+      .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+      .stat{padding:20px 22px;gap:12px}.stat svg{width:42px;height:42px}.stat small{font-size:15px}.stat b{font-size:48px}
+      .foot{font-size:26px;margin-top:26px}
+    }
+    @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+  </style>
+</head>
+<body>
+  <div class="bg bg-tr" aria-hidden="true"><svg viewBox="0 0 720 420" preserveAspectRatio="xMaxYMin slice" stroke-width=".7" stroke-linejoin="round"><polygon points="0,0 77,0 100,46" fill="rgb(22,15,50)" fill-opacity="0.13" stroke="rgba(178,132,255,0.05)"/><polygon points="0,0 100,46 0,78" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="77,0 164,0 100,46" fill="rgb(24,16,54)" fill-opacity="0.20" stroke="rgba(178,132,255,0.07)"/><polygon points="164,0 147,46 100,46" fill="rgb(31,19,68)" fill-opacity="0.23" stroke="rgba(178,132,255,0.08)"/><polygon points="164,0 269,0 261,81" fill="rgb(29,18,63)" fill-opacity="0.36" stroke="rgba(178,132,255,0.11)"/><polygon points="164,0 261,81 147,46" fill="rgb(28,17,62)" fill-opacity="0.30" stroke="rgba(178,132,255,0.10)"/><polygon points="269,0 318,0 289,98" fill="rgb(36,21,77)" fill-opacity="0.44" stroke="rgba(178,132,255,0.14)"/><polygon points="269,0 289,98 261,81" fill="rgb(31,19,68)" fill-opacity="0.41" stroke="rgba(178,132,255,0.13)"/><polygon points="318,0 401,0 289,98" fill="rgb(36,21,77)" fill-opacity="0.50" stroke="rgba(178,132,255,0.16)"/><polygon points="401,0 431,79 289,98" fill="rgb(25,16,55)" fill-opacity="0.55" stroke="rgba(178,132,255,0.17)"/><polygon points="401,0 486,0 488,50" fill="rgb(38,22,81)" fill-opacity="0.68" stroke="rgba(178,132,255,0.20)"/><polygon points="401,0 488,50 431,79" fill="rgb(36,21,77)" fill-opacity="0.65" stroke="rgba(178,132,255,0.20)"/><polygon points="486,0 539,0 488,50" fill="rgb(60,31,125)" fill-opacity="0.75" stroke="rgba(178,132,255,0.22)"/><polygon points="539,0 527,72 488,50" fill="rgb(31,19,67)" fill-opacity="0.76" stroke="rgba(178,132,255,0.23)"/><polygon points="539,0 641,0 527,72" fill="rgb(99,51,185)" fill-opacity="0.84" stroke="rgba(178,132,255,0.25)"/><polygon points="641,0 610,52 527,72" fill="rgb(70,35,141)" fill-opacity="0.87" stroke="rgba(178,132,255,0.26)"/><polygon points="641,0 720,0 720,55" fill="rgb(49,26,102)" fill-opacity="0.95" stroke="rgba(178,132,255,0.30)"/><polygon points="641,0 720,55 610,52" fill="rgb(83,42,161)" fill-opacity="0.95" stroke="rgba(178,132,255,0.28)"/><polygon points="0,78 100,46 0,112" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="100,46 78,137 0,112" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="100,46 147,46 183,141" fill="rgb(30,18,65)" fill-opacity="0.23" stroke="rgba(178,132,255,0.08)"/><polygon points="100,46 183,141 78,137" fill="rgb(26,17,58)" fill-opacity="0.19" stroke="rgba(178,132,255,0.07)"/><polygon points="147,46 261,81 183,141" fill="rgb(26,17,58)" fill-opacity="0.30" stroke="rgba(178,132,255,0.10)"/><polygon points="261,81 249,140 183,141" fill="rgb(38,22,82)" fill-opacity="0.34" stroke="rgba(178,132,255,0.11)"/><polygon points="261,81 289,98 249,140" fill="rgb(37,21,79)" fill-opacity="0.39" stroke="rgba(178,132,255,0.12)"/><polygon points="289,98 331,137 249,140" fill="rgb(32,19,69)" fill-opacity="0.41" stroke="rgba(178,132,255,0.13)"/><polygon points="289,98 431,79 331,137" fill="rgb(29,18,63)" fill-opacity="0.51" stroke="rgba(178,132,255,0.16)"/><polygon points="431,79 385,169 331,137" fill="rgb(43,24,91)" fill-opacity="0.54" stroke="rgba(178,132,255,0.16)"/><polygon points="431,79 488,50 513,160" fill="rgb(32,19,69)" fill-opacity="0.68" stroke="rgba(178,132,255,0.20)"/><polygon points="431,79 513,160 385,169" fill="rgb(27,17,60)" fill-opacity="0.61" stroke="rgba(178,132,255,0.19)"/><polygon points="488,50 527,72 513,160" fill="rgb(50,26,105)" fill-opacity="0.73" stroke="rgba(178,132,255,0.22)"/><polygon points="527,72 574,129 513,160" fill="rgb(36,20,76)" fill-opacity="0.75" stroke="rgba(178,132,255,0.22)"/><polygon points="527,72 610,52 574,129" fill="rgb(81,41,158)" fill-opacity="0.82" stroke="rgba(178,132,255,0.24)"/><polygon points="610,52 622,128 574,129" fill="rgb(64,32,132)" fill-opacity="0.84" stroke="rgba(178,132,255,0.25)"/><polygon points="610,52 720,55 720,115" fill="rgb(89,45,169)" fill-opacity="0.95" stroke="rgba(178,132,255,0.28)"/><polygon points="610,52 720,115 622,128" fill="rgb(44,24,93)" fill-opacity="0.89" stroke="rgba(178,132,255,0.26)"/><polygon points="0,112 78,137 73,230" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="0,112 73,230 0,226" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="78,137 183,141 73,230" fill="rgb(27,17,60)" fill-opacity="0.16" stroke="rgba(178,132,255,0.06)"/><polygon points="183,141 152,237 73,230" fill="rgb(24,16,53)" fill-opacity="0.18" stroke="rgba(178,132,255,0.07)"/><polygon points="183,141 249,140 152,237" fill="rgb(30,18,66)" fill-opacity="0.27" stroke="rgba(178,132,255,0.09)"/><polygon points="249,140 263,181 152,237" fill="rgb(23,15,52)" fill-opacity="0.30" stroke="rgba(178,132,255,0.10)"/><polygon points="249,140 331,137 300,234" fill="rgb(29,18,64)" fill-opacity="0.40" stroke="rgba(178,132,255,0.13)"/><polygon points="249,140 300,234 263,181" fill="rgb(27,17,59)" fill-opacity="0.36" stroke="rgba(178,132,255,0.12)"/><polygon points="331,137 385,169 300,234" fill="rgb(42,23,89)" fill-opacity="0.45" stroke="rgba(178,132,255,0.14)"/><polygon points="385,169 398,238 300,234" fill="rgb(29,18,64)" fill-opacity="0.46" stroke="rgba(178,132,255,0.14)"/><polygon points="385,169 513,160 473,185" fill="rgb(31,18,67)" fill-opacity="0.61" stroke="rgba(178,132,255,0.18)"/><polygon points="385,169 473,185 398,238" fill="rgb(26,17,58)" fill-opacity="0.54" stroke="rgba(178,132,255,0.16)"/><polygon points="513,160 574,129 473,185" fill="rgb(52,27,108)" fill-opacity="0.69" stroke="rgba(178,132,255,0.21)"/><polygon points="574,129 569,226 473,185" fill="rgb(47,25,98)" fill-opacity="0.69" stroke="rgba(178,132,255,0.21)"/><polygon points="574,129 622,128 625,186" fill="rgb(80,41,157)" fill-opacity="0.79" stroke="rgba(178,132,255,0.23)"/><polygon points="574,129 625,186 569,226" fill="rgb(51,27,107)" fill-opacity="0.74" stroke="rgba(178,132,255,0.22)"/><polygon points="622,128 720,115 720,200" fill="rgb(64,32,132)" fill-opacity="0.85" stroke="rgba(178,132,255,0.25)"/><polygon points="622,128 720,200 625,186" fill="rgb(82,41,158)" fill-opacity="0.80" stroke="rgba(178,132,255,0.24)"/><polygon points="0,226 73,230 97,258" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="0,226 97,258 0,307" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="73,230 152,237 97,258" fill="rgb(23,15,52)" fill-opacity="0.13" stroke="rgba(178,132,255,0.05)"/><polygon points="152,237 143,257 97,258" fill="rgb(23,16,52)" fill-opacity="0.15" stroke="rgba(178,132,255,0.06)"/><polygon points="152,237 263,181 210,297" fill="rgb(25,16,56)" fill-opacity="0.25" stroke="rgba(178,132,255,0.09)"/><polygon points="152,237 210,297 143,257" fill="rgb(29,18,64)" fill-opacity="0.19" stroke="rgba(178,132,255,0.07)"/><polygon points="263,181 300,234 210,297" fill="rgb(26,17,58)" fill-opacity="0.31" stroke="rgba(178,132,255,0.10)"/><polygon points="300,234 298,283 210,297" fill="rgb(29,18,64)" fill-opacity="0.31" stroke="rgba(178,132,255,0.10)"/><polygon points="300,234 398,238 396,262" fill="rgb(38,22,82)" fill-opacity="0.44" stroke="rgba(178,132,255,0.14)"/><polygon points="300,234 396,262 298,283" fill="rgb(39,22,83)" fill-opacity="0.39" stroke="rgba(178,132,255,0.12)"/><polygon points="398,238 473,185 396,262" fill="rgb(25,16,56)" fill-opacity="0.52" stroke="rgba(178,132,255,0.16)"/><polygon points="473,185 496,258 396,262" fill="rgb(38,21,80)" fill-opacity="0.55" stroke="rgba(178,132,255,0.17)"/><polygon points="473,185 569,226 496,258" fill="rgb(59,30,122)" fill-opacity="0.62" stroke="rgba(178,132,255,0.19)"/><polygon points="569,226 570,257 496,258" fill="rgb(43,24,92)" fill-opacity="0.62" stroke="rgba(178,132,255,0.19)"/><polygon points="569,226 625,186 635,263" fill="rgb(68,34,137)" fill-opacity="0.70" stroke="rgba(178,132,255,0.21)"/><polygon points="569,226 635,263 570,257" fill="rgb(32,19,70)" fill-opacity="0.66" stroke="rgba(178,132,255,0.20)"/><polygon points="625,186 720,200 635,263" fill="rgb(34,20,74)" fill-opacity="0.74" stroke="rgba(178,132,255,0.22)"/><polygon points="720,200 720,266 635,263" fill="rgb(52,27,109)" fill-opacity="0.71" stroke="rgba(178,132,255,0.21)"/><polygon points="0,307 97,258 0,378" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="97,258 100,338 0,378" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="97,258 143,257 100,338" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="143,257 186,333 100,338" fill="rgb(23,15,51)" fill-opacity="0.13" stroke="rgba(178,132,255,0.05)"/><polygon points="143,257 210,297 233,371" fill="rgb(23,15,52)" fill-opacity="0.19" stroke="rgba(178,132,255,0.07)"/><polygon points="143,257 233,371 186,333" fill="rgb(24,16,53)" fill-opacity="0.18" stroke="rgba(178,132,255,0.07)"/><polygon points="210,297 298,283 330,326" fill="rgb(24,16,54)" fill-opacity="0.29" stroke="rgba(178,132,255,0.10)"/><polygon points="210,297 330,326 233,371" fill="rgb(27,17,60)" fill-opacity="0.25" stroke="rgba(178,132,255,0.08)"/><polygon points="298,283 396,262 433,333" fill="rgb(29,18,63)" fill-opacity="0.41" stroke="rgba(178,132,255,0.13)"/><polygon points="298,283 433,333 330,326" fill="rgb(25,16,56)" fill-opacity="0.37" stroke="rgba(178,132,255,0.12)"/><polygon points="396,262 496,258 464,366" fill="rgb(37,21,80)" fill-opacity="0.48" stroke="rgba(178,132,255,0.15)"/><polygon points="396,262 464,366 433,333" fill="rgb(25,16,56)" fill-opacity="0.44" stroke="rgba(178,132,255,0.14)"/><polygon points="496,258 570,257 464,366" fill="rgb(44,24,93)" fill-opacity="0.54" stroke="rgba(178,132,255,0.16)"/><polygon points="570,257 549,338 464,366" fill="rgb(32,19,70)" fill-opacity="0.52" stroke="rgba(178,132,255,0.16)"/><polygon points="570,257 635,263 549,338" fill="rgb(59,30,123)" fill-opacity="0.60" stroke="rgba(178,132,255,0.18)"/><polygon points="635,263 611,326 549,338" fill="rgb(35,20,75)" fill-opacity="0.58" stroke="rgba(178,132,255,0.18)"/><polygon points="635,263 720,266 611,326" fill="rgb(27,17,59)" fill-opacity="0.64" stroke="rgba(178,132,255,0.19)"/><polygon points="720,266 720,355 611,326" fill="rgb(28,17,61)" fill-opacity="0.60" stroke="rgba(178,132,255,0.18)"/><polygon points="0,378 100,338 63,420" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="0,378 63,420 0,420" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="100,338 186,333 63,420" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="186,333 167,420 63,420" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="186,333 233,371 167,420" fill="rgb(22,15,51)" fill-opacity="0.15" stroke="rgba(178,132,255,0.06)"/><polygon points="233,371 231,420 167,420" fill="rgb(22,15,51)" fill-opacity="0.14" stroke="rgba(178,132,255,0.06)"/><polygon points="233,371 330,326 231,420" fill="rgb(23,15,52)" fill-opacity="0.22" stroke="rgba(178,132,255,0.08)"/><polygon points="330,326 317,420 231,420" fill="rgb(30,18,66)" fill-opacity="0.23" stroke="rgba(178,132,255,0.08)"/><polygon points="330,326 433,333 431,420" fill="rgb(27,17,60)" fill-opacity="0.37" stroke="rgba(178,132,255,0.12)"/><polygon points="330,326 431,420 317,420" fill="rgb(34,20,74)" fill-opacity="0.30" stroke="rgba(178,132,255,0.10)"/><polygon points="433,333 464,366 431,420" fill="rgb(41,23,86)" fill-opacity="0.39" stroke="rgba(178,132,255,0.12)"/><polygon points="464,366 479,420 431,420" fill="rgb(38,21,81)" fill-opacity="0.37" stroke="rgba(178,132,255,0.12)"/><polygon points="464,366 549,338 565,420" fill="rgb(44,24,93)" fill-opacity="0.45" stroke="rgba(178,132,255,0.14)"/><polygon points="464,366 565,420 479,420" fill="rgb(34,20,73)" fill-opacity="0.40" stroke="rgba(178,132,255,0.13)"/><polygon points="549,338 611,326 565,420" fill="rgb(49,26,102)" fill-opacity="0.50" stroke="rgba(178,132,255,0.15)"/><polygon points="611,326 665,420 565,420" fill="rgb(43,24,91)" fill-opacity="0.48" stroke="rgba(178,132,255,0.15)"/><polygon points="611,326 720,355 665,420" fill="rgb(56,29,115)" fill-opacity="0.52" stroke="rgba(178,132,255,0.16)"/><polygon points="720,355 720,420 665,420" fill="rgb(50,27,106)" fill-opacity="0.48" stroke="rgba(178,132,255,0.15)"/></svg></div>
+  <div class="bg bg-bl" aria-hidden="true"><svg viewBox="0 0 600 480" preserveAspectRatio="xMinYMax slice" stroke-width=".7" stroke-linejoin="round"><polygon points="0,0 102,0 0,55" fill="rgb(32,19,70)" fill-opacity="0.34" stroke="rgba(178,132,255,0.11)"/><polygon points="102,0 56,76 0,55" fill="rgb(40,22,86)" fill-opacity="0.37" stroke="rgba(178,132,255,0.12)"/><polygon points="102,0 178,0 132,77" fill="rgb(35,20,75)" fill-opacity="0.32" stroke="rgba(178,132,255,0.10)"/><polygon points="102,0 132,77 56,76" fill="rgb(30,18,66)" fill-opacity="0.37" stroke="rgba(178,132,255,0.12)"/><polygon points="178,0 250,0 132,77" fill="rgb(32,19,69)" fill-opacity="0.30" stroke="rgba(178,132,255,0.10)"/><polygon points="250,0 195,52 132,77" fill="rgb(27,17,59)" fill-opacity="0.32" stroke="rgba(178,132,255,0.10)"/><polygon points="250,0 274,0 195,52" fill="rgb(25,16,57)" fill-opacity="0.25" stroke="rgba(178,132,255,0.09)"/><polygon points="274,0 313,75 195,52" fill="rgb(25,16,56)" fill-opacity="0.27" stroke="rgba(178,132,255,0.09)"/><polygon points="274,0 381,0 376,96" fill="rgb(26,17,57)" fill-opacity="0.19" stroke="rgba(178,132,255,0.07)"/><polygon points="274,0 376,96 313,75" fill="rgb(25,16,55)" fill-opacity="0.24" stroke="rgba(178,132,255,0.08)"/><polygon points="381,0 445,0 376,96" fill="rgb(22,15,51)" fill-opacity="0.14" stroke="rgba(178,132,255,0.05)"/><polygon points="445,0 441,50 376,96" fill="rgb(22,15,51)" fill-opacity="0.14" stroke="rgba(178,132,255,0.05)"/><polygon points="445,0 527,0 543,86" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="445,0 543,86 441,50" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="527,0 600,0 543,86" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="600,0 600,91 543,86" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="0,55 56,76 0,168" fill="rgb(43,24,92)" fill-opacity="0.46" stroke="rgba(178,132,255,0.14)"/><polygon points="56,76 105,151 0,168" fill="rgb(37,21,79)" fill-opacity="0.51" stroke="rgba(178,132,255,0.16)"/><polygon points="56,76 132,77 105,151" fill="rgb(35,20,75)" fill-opacity="0.45" stroke="rgba(178,132,255,0.14)"/><polygon points="132,77 166,151 105,151" fill="rgb(47,25,99)" fill-opacity="0.47" stroke="rgba(178,132,255,0.15)"/><polygon points="132,77 195,52 230,171" fill="rgb(25,16,57)" fill-opacity="0.40" stroke="rgba(178,132,255,0.13)"/><polygon points="132,77 230,171 166,151" fill="rgb(33,20,72)" fill-opacity="0.45" stroke="rgba(178,132,255,0.14)"/><polygon points="195,52 313,75 288,132" fill="rgb(25,16,57)" fill-opacity="0.32" stroke="rgba(178,132,255,0.10)"/><polygon points="195,52 288,132 230,171" fill="rgb(34,20,74)" fill-opacity="0.38" stroke="rgba(178,132,255,0.12)"/><polygon points="313,75 376,96 288,132" fill="rgb(27,17,61)" fill-opacity="0.28" stroke="rgba(178,132,255,0.09)"/><polygon points="376,96 373,175 288,132" fill="rgb(26,16,57)" fill-opacity="0.30" stroke="rgba(178,132,255,0.10)"/><polygon points="376,96 441,50 456,156" fill="rgb(24,16,55)" fill-opacity="0.18" stroke="rgba(178,132,255,0.07)"/><polygon points="376,96 456,156 373,175" fill="rgb(30,18,66)" fill-opacity="0.25" stroke="rgba(178,132,255,0.08)"/><polygon points="441,50 543,86 534,139" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="441,50 534,139 456,156" fill="rgb(23,15,51)" fill-opacity="0.14" stroke="rgba(178,132,255,0.05)"/><polygon points="543,86 600,91 600,138" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="543,86 600,138 534,139" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="0,168 105,151 0,228" fill="rgb(54,28,113)" fill-opacity="0.59" stroke="rgba(178,132,255,0.18)"/><polygon points="105,151 95,220 0,228" fill="rgb(50,26,104)" fill-opacity="0.61" stroke="rgba(178,132,255,0.18)"/><polygon points="105,151 166,151 126,213" fill="rgb(33,19,71)" fill-opacity="0.53" stroke="rgba(178,132,255,0.16)"/><polygon points="105,151 126,213 95,220" fill="rgb(40,22,84)" fill-opacity="0.58" stroke="rgba(178,132,255,0.18)"/><polygon points="166,151 230,171 126,213" fill="rgb(40,22,86)" fill-opacity="0.52" stroke="rgba(178,132,255,0.16)"/><polygon points="230,171 196,225 126,213" fill="rgb(50,26,105)" fill-opacity="0.54" stroke="rgba(178,132,255,0.16)"/><polygon points="230,171 288,132 196,225" fill="rgb(50,26,104)" fill-opacity="0.46" stroke="rgba(178,132,255,0.14)"/><polygon points="288,132 305,262 196,225" fill="rgb(37,21,79)" fill-opacity="0.47" stroke="rgba(178,132,255,0.14)"/><polygon points="288,132 373,175 364,231" fill="rgb(32,19,69)" fill-opacity="0.35" stroke="rgba(178,132,255,0.11)"/><polygon points="288,132 364,231 305,262" fill="rgb(27,17,60)" fill-opacity="0.41" stroke="rgba(178,132,255,0.13)"/><polygon points="373,175 456,156 437,227" fill="rgb(27,17,61)" fill-opacity="0.26" stroke="rgba(178,132,255,0.09)"/><polygon points="373,175 437,227 364,231" fill="rgb(33,20,72)" fill-opacity="0.32" stroke="rgba(178,132,255,0.10)"/><polygon points="456,156 534,139 542,243" fill="rgb(24,16,53)" fill-opacity="0.15" stroke="rgba(178,132,255,0.06)"/><polygon points="456,156 542,243 437,227" fill="rgb(28,18,63)" fill-opacity="0.21" stroke="rgba(178,132,255,0.07)"/><polygon points="534,139 600,138 542,243" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="600,138 600,224 542,243" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="0,228 95,220 93,334" fill="rgb(34,20,74)" fill-opacity="0.70" stroke="rgba(178,132,255,0.21)"/><polygon points="0,228 93,334 0,294" fill="rgb(36,21,78)" fill-opacity="0.75" stroke="rgba(178,132,255,0.22)"/><polygon points="95,220 126,213 171,302" fill="rgb(67,34,137)" fill-opacity="0.64" stroke="rgba(178,132,255,0.19)"/><polygon points="95,220 171,302 93,334" fill="rgb(35,20,75)" fill-opacity="0.70" stroke="rgba(178,132,255,0.21)"/><polygon points="126,213 196,225 171,302" fill="rgb(32,19,70)" fill-opacity="0.61" stroke="rgba(178,132,255,0.19)"/><polygon points="196,225 228,348 171,302" fill="rgb(36,21,78)" fill-opacity="0.63" stroke="rgba(178,132,255,0.19)"/><polygon points="196,225 305,262 306,350" fill="rgb(33,19,72)" fill-opacity="0.53" stroke="rgba(178,132,255,0.16)"/><polygon points="196,225 306,350 228,348" fill="rgb(50,26,104)" fill-opacity="0.59" stroke="rgba(178,132,255,0.18)"/><polygon points="305,262 364,231 306,350" fill="rgb(32,19,70)" fill-opacity="0.46" stroke="rgba(178,132,255,0.14)"/><polygon points="364,231 354,352 306,350" fill="rgb(34,20,73)" fill-opacity="0.46" stroke="rgba(178,132,255,0.14)"/><polygon points="364,231 437,227 354,352" fill="rgb(40,22,85)" fill-opacity="0.38" stroke="rgba(178,132,255,0.12)"/><polygon points="437,227 422,314 354,352" fill="rgb(27,17,59)" fill-opacity="0.37" stroke="rgba(178,132,255,0.12)"/><polygon points="437,227 542,243 422,314" fill="rgb(26,17,57)" fill-opacity="0.26" stroke="rgba(178,132,255,0.09)"/><polygon points="542,243 495,341 422,314" fill="rgb(25,16,56)" fill-opacity="0.25" stroke="rgba(178,132,255,0.09)"/><polygon points="542,243 600,224 495,341" fill="rgb(23,16,53)" fill-opacity="0.16" stroke="rgba(178,132,255,0.06)"/><polygon points="600,224 600,333 495,341" fill="rgb(23,15,51)" fill-opacity="0.15" stroke="rgba(178,132,255,0.06)"/><polygon points="0,294 93,334 0,432" fill="rgb(69,35,139)" fill-opacity="0.86" stroke="rgba(178,132,255,0.25)"/><polygon points="93,334 94,430 0,432" fill="rgb(68,34,138)" fill-opacity="0.90" stroke="rgba(178,132,255,0.26)"/><polygon points="93,334 171,302 94,430" fill="rgb(42,23,89)" fill-opacity="0.79" stroke="rgba(178,132,255,0.23)"/><polygon points="171,302 152,433 94,430" fill="rgb(37,21,79)" fill-opacity="0.80" stroke="rgba(178,132,255,0.24)"/><polygon points="171,302 228,348 241,390" fill="rgb(33,20,72)" fill-opacity="0.67" stroke="rgba(178,132,255,0.20)"/><polygon points="171,302 241,390 152,433" fill="rgb(39,22,84)" fill-opacity="0.72" stroke="rgba(178,132,255,0.22)"/><polygon points="228,348 306,350 241,390" fill="rgb(49,26,103)" fill-opacity="0.62" stroke="rgba(178,132,255,0.19)"/><polygon points="306,350 330,392 241,390" fill="rgb(31,19,69)" fill-opacity="0.58" stroke="rgba(178,132,255,0.17)"/><polygon points="306,350 354,352 356,371" fill="rgb(43,24,91)" fill-opacity="0.50" stroke="rgba(178,132,255,0.15)"/><polygon points="306,350 356,371 330,392" fill="rgb(48,26,102)" fill-opacity="0.52" stroke="rgba(178,132,255,0.16)"/><polygon points="354,352 422,314 448,380" fill="rgb(39,22,83)" fill-opacity="0.39" stroke="rgba(178,132,255,0.12)"/><polygon points="354,352 448,380 356,371" fill="rgb(32,19,69)" fill-opacity="0.43" stroke="rgba(178,132,255,0.14)"/><polygon points="422,314 495,341 552,430" fill="rgb(26,17,58)" fill-opacity="0.28" stroke="rgba(178,132,255,0.09)"/><polygon points="422,314 552,430 448,380" fill="rgb(33,19,71)" fill-opacity="0.30" stroke="rgba(178,132,255,0.10)"/><polygon points="495,341 600,333 552,430" fill="rgb(26,17,58)" fill-opacity="0.19" stroke="rgba(178,132,255,0.07)"/><polygon points="600,333 600,381 552,430" fill="rgb(24,16,55)" fill-opacity="0.15" stroke="rgba(178,132,255,0.06)"/><polygon points="0,432 94,430 50,480" fill="rgb(75,38,148)" fill-opacity="0.95" stroke="rgba(178,132,255,0.28)"/><polygon points="0,432 50,480 0,480" fill="rgb(105,54,193)" fill-opacity="0.95" stroke="rgba(178,132,255,0.30)"/><polygon points="94,430 152,433 50,480" fill="rgb(33,20,72)" fill-opacity="0.90" stroke="rgba(178,132,255,0.26)"/><polygon points="152,433 152,480 50,480" fill="rgb(112,58,204)" fill-opacity="0.88" stroke="rgba(178,132,255,0.26)"/><polygon points="152,433 241,390 204,480" fill="rgb(48,25,101)" fill-opacity="0.74" stroke="rgba(178,132,255,0.22)"/><polygon points="152,433 204,480 152,480" fill="rgb(41,23,86)" fill-opacity="0.80" stroke="rgba(178,132,255,0.23)"/><polygon points="241,390 330,392 303,480" fill="rgb(49,26,102)" fill-opacity="0.59" stroke="rgba(178,132,255,0.18)"/><polygon points="241,390 303,480 204,480" fill="rgb(35,20,75)" fill-opacity="0.67" stroke="rgba(178,132,255,0.20)"/><polygon points="330,392 356,371 303,480" fill="rgb(67,33,136)" fill-opacity="0.53" stroke="rgba(178,132,255,0.16)"/><polygon points="356,371 395,480 303,480" fill="rgb(33,19,71)" fill-opacity="0.51" stroke="rgba(178,132,255,0.16)"/><polygon points="356,371 448,380 434,480" fill="rgb(52,27,108)" fill-opacity="0.41" stroke="rgba(178,132,255,0.13)"/><polygon points="356,371 434,480 395,480" fill="rgb(37,21,78)" fill-opacity="0.44" stroke="rgba(178,132,255,0.14)"/><polygon points="448,380 552,430 520,480" fill="rgb(31,19,68)" fill-opacity="0.27" stroke="rgba(178,132,255,0.09)"/><polygon points="448,380 520,480 434,480" fill="rgb(28,17,62)" fill-opacity="0.33" stroke="rgba(178,132,255,0.11)"/><polygon points="552,430 600,381 600,480" fill="rgb(25,16,55)" fill-opacity="0.16" stroke="rgba(178,132,255,0.06)"/><polygon points="552,430 600,480 520,480" fill="rgb(24,16,54)" fill-opacity="0.20" stroke="rgba(178,132,255,0.07)"/></svg></div>
+  <div class="bg bg-br" aria-hidden="true"><svg viewBox="0 0 440 320" preserveAspectRatio="xMaxYMax slice" stroke-width=".7" stroke-linejoin="round"><polygon points="0,0 84,0 0,81" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="84,0 81,72 0,81" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="84,0 123,0 81,72" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="123,0 148,55 81,72" fill="rgb(22,15,51)" fill-opacity="0.14" stroke="rgba(178,132,255,0.05)"/><polygon points="123,0 227,0 148,55" fill="rgb(23,15,51)" fill-opacity="0.17" stroke="rgba(178,132,255,0.06)"/><polygon points="227,0 231,86 148,55" fill="rgb(23,15,52)" fill-opacity="0.27" stroke="rgba(178,132,255,0.09)"/><polygon points="227,0 313,0 281,72" fill="rgb(32,19,70)" fill-opacity="0.31" stroke="rgba(178,132,255,0.10)"/><polygon points="227,0 281,72 231,86" fill="rgb(33,20,72)" fill-opacity="0.33" stroke="rgba(178,132,255,0.11)"/><polygon points="313,0 386,0 281,72" fill="rgb(33,19,72)" fill-opacity="0.36" stroke="rgba(178,132,255,0.12)"/><polygon points="386,0 381,76 281,72" fill="rgb(24,16,54)" fill-opacity="0.43" stroke="rgba(178,132,255,0.13)"/><polygon points="386,0 440,0 440,109" fill="rgb(43,24,91)" fill-opacity="0.43" stroke="rgba(178,132,255,0.14)"/><polygon points="386,0 440,109 381,76" fill="rgb(38,22,82)" fill-opacity="0.48" stroke="rgba(178,132,255,0.15)"/><polygon points="0,81 81,72 0,190" fill="rgb(22,15,50)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="81,72 93,134 0,190" fill="rgb(23,15,51)" fill-opacity="0.14" stroke="rgba(178,132,255,0.05)"/><polygon points="81,72 148,55 122,146" fill="rgb(28,17,61)" fill-opacity="0.20" stroke="rgba(178,132,255,0.07)"/><polygon points="81,72 122,146 93,134" fill="rgb(31,19,68)" fill-opacity="0.19" stroke="rgba(178,132,255,0.07)"/><polygon points="148,55 231,86 212,173" fill="rgb(26,17,58)" fill-opacity="0.35" stroke="rgba(178,132,255,0.11)"/><polygon points="148,55 212,173 122,146" fill="rgb(31,19,67)" fill-opacity="0.31" stroke="rgba(178,132,255,0.10)"/><polygon points="231,86 281,72 212,173" fill="rgb(47,25,98)" fill-opacity="0.42" stroke="rgba(178,132,255,0.13)"/><polygon points="281,72 313,164 212,173" fill="rgb(53,27,110)" fill-opacity="0.50" stroke="rgba(178,132,255,0.16)"/><polygon points="281,72 381,76 375,165" fill="rgb(42,23,88)" fill-opacity="0.54" stroke="rgba(178,132,255,0.16)"/><polygon points="281,72 375,165 313,164" fill="rgb(66,33,134)" fill-opacity="0.57" stroke="rgba(178,132,255,0.17)"/><polygon points="381,76 440,109 375,165" fill="rgb(27,17,60)" fill-opacity="0.60" stroke="rgba(178,132,255,0.18)"/><polygon points="440,109 440,130 375,165" fill="rgb(57,29,118)" fill-opacity="0.65" stroke="rgba(178,132,255,0.19)"/><polygon points="0,190 93,134 57,235" fill="rgb(23,15,52)" fill-opacity="0.16" stroke="rgba(178,132,255,0.06)"/><polygon points="0,190 57,235 0,242" fill="rgb(22,15,51)" fill-opacity="0.12" stroke="rgba(178,132,255,0.05)"/><polygon points="93,134 122,146 118,250" fill="rgb(24,16,54)" fill-opacity="0.27" stroke="rgba(178,132,255,0.09)"/><polygon points="93,134 118,250 57,235" fill="rgb(25,16,55)" fill-opacity="0.25" stroke="rgba(178,132,255,0.09)"/><polygon points="122,146 212,173 244,212" fill="rgb(60,30,124)" fill-opacity="0.43" stroke="rgba(178,132,255,0.13)"/><polygon points="122,146 244,212 118,250" fill="rgb(40,22,86)" fill-opacity="0.39" stroke="rgba(178,132,255,0.12)"/><polygon points="212,173 313,164 244,212" fill="rgb(31,19,68)" fill-opacity="0.55" stroke="rgba(178,132,255,0.17)"/><polygon points="313,164 298,210 244,212" fill="rgb(28,17,61)" fill-opacity="0.62" stroke="rgba(178,132,255,0.19)"/><polygon points="313,164 375,165 358,218" fill="rgb(66,33,135)" fill-opacity="0.70" stroke="rgba(178,132,255,0.21)"/><polygon points="313,164 358,218 298,210" fill="rgb(66,33,134)" fill-opacity="0.69" stroke="rgba(178,132,255,0.20)"/><polygon points="375,165 440,130 358,218" fill="rgb(57,29,119)" fill-opacity="0.71" stroke="rgba(178,132,255,0.21)"/><polygon points="440,130 440,263 358,218" fill="rgb(56,29,116)" fill-opacity="0.80" stroke="rgba(178,132,255,0.24)"/><polygon points="0,242 57,235 87,320" fill="rgb(27,17,60)" fill-opacity="0.20" stroke="rgba(178,132,255,0.07)"/><polygon points="0,242 87,320 0,320" fill="rgb(23,16,53)" fill-opacity="0.16" stroke="rgba(178,132,255,0.06)"/><polygon points="57,235 118,250 170,320" fill="rgb(28,17,61)" fill-opacity="0.34" stroke="rgba(178,132,255,0.11)"/><polygon points="57,235 170,320 87,320" fill="rgb(39,22,82)" fill-opacity="0.32" stroke="rgba(178,132,255,0.10)"/><polygon points="118,250 244,212 170,320" fill="rgb(31,19,68)" fill-opacity="0.47" stroke="rgba(178,132,255,0.14)"/><polygon points="244,212 203,320 170,320" fill="rgb(36,21,78)" fill-opacity="0.54" stroke="rgba(178,132,255,0.16)"/><polygon points="244,212 298,210 306,320" fill="rgb(50,26,104)" fill-opacity="0.68" stroke="rgba(178,132,255,0.20)"/><polygon points="244,212 306,320 203,320" fill="rgb(44,24,94)" fill-opacity="0.64" stroke="rgba(178,132,255,0.19)"/><polygon points="298,210 358,218 306,320" fill="rgb(82,42,159)" fill-opacity="0.75" stroke="rgba(178,132,255,0.22)"/><polygon points="358,218 378,320 306,320" fill="rgb(77,39,152)" fill-opacity="0.85" stroke="rgba(178,132,255,0.25)"/><polygon points="358,218 440,263 440,320" fill="rgb(95,49,179)" fill-opacity="0.93" stroke="rgba(178,132,255,0.27)"/><polygon points="358,218 440,320 378,320" fill="rgb(37,21,79)" fill-opacity="0.94" stroke="rgba(178,132,255,0.27)"/></svg></div>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mark"><svg viewBox="0 0 64 58" aria-hidden="true">
+          <defs>
+            <linearGradient id="vg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3afd0"/><stop offset="1" stop-color="#3a3459"/></linearGradient>
+            <linearGradient id="vg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d07bff"/><stop offset="1" stop-color="#5a3cf0"/></linearGradient>
+          </defs>
+          <polygon points="2,4 19,4 32,40 45,4 62,4 38,55 26,55" fill="url(#vg1)" stroke="#8576bd" stroke-width="1"/>
+          <polygon points="21,7 27,7 32,24 37,7 43,7 34,45 30,45" fill="url(#vg2)" opacity=".95"/>
+          <polygon points="2,4 19,4 26,24 14,12" fill="#fff" opacity=".12"/>
+          <line x1="32" y1="8" x2="32" y2="50" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>
+        </svg></div>
+        <div class="brand-text"><b>VORTEX</b><span>ESPORTS</span></div>
+      </div>
+      <div class="tagline">COMPETITIVE GAMING</div>
+      <div class="status"><i></i>ONLINE</div>
+    </header>
+
+    <section id="view-profile" class="view">
+      <section class="profile">
+        <div class="avatar"><div id="avatar-inner"></div></div>
+        <div class="info">
+          <div class="idline"><span class="tag" id="faceit-id">FACEIT</span><span class="hint" id="player-id">Подключаем Telegram…</span></div>
+          <div class="player" id="player-name">Загрузка профиля</div>
+          <span class="elo-pill"><span id="rating">—</span> ELO</span>
+        </div>
+        <div class="prog">
+          <div class="prog-label" id="prog-label">— ДО СЛЕДУЮЩЕГО LVL</div>
+          <div class="bar"><i id="prog-fill"></i></div>
+        </div>
+        <div class="ringwrap">
+          <div class="ring" id="ring">
+            <div class="disc"></div><div class="track"></div><div class="arcglow"></div><div class="arc"></div>
+            <div class="num" id="lvl-num">—</div>
+          </div>
+          <div class="lvl" id="lvl-label">LEVEL —</div>
+          <div class="next" id="lvl-next">&nbsp;</div>
+        </div>
+      </section>
+      <div class="stats">
+        <div class="stat"><div class="stat-top">
+          <svg viewBox="0 0 32 32" fill="none" stroke="url(#ig)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b48cf7"/><stop offset="1" stop-color="#7a4fc0"/></linearGradient></defs><path d="M6 6l14 14M26 6L12 20M18 24l4 4M22 22l5 5M14 24l-4 4M10 22l-5 5M6 6h5M26 6h-5"/></svg>
+          <small>Матчей</small></div><b id="matches">—</b></div>
+        <div class="stat"><div class="stat-top">
+          <svg viewBox="0 0 32 32" fill="url(#ig)"><path d="M3 10l6 5 7-9 7 9 6-5-3 15H6L3 10z"/><rect x="6" y="26" width="20" height="3" rx="1.2"/></svg>
+          <small>Побед</small></div><b id="wins">—</b></div>
+        <div class="stat"><div class="stat-top">
+          <svg viewBox="0 0 32 32"><path d="M16 3l11 4v9c0 6.5-4.6 10.8-11 13-6.4-2.2-11-6.5-11-13V7l11-4z" fill="url(#ig)"/><path d="M17.5 5l-4 7 4 3-4 8" stroke="#1d1a30" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+          <small>Поражений</small></div><b id="losses">—</b></div>
+        <div class="stat"><div class="stat-top">
+          <svg viewBox="0 0 32 32" fill="none" stroke="url(#ig)" stroke-width="3.2" stroke-linecap="round"><circle cx="9" cy="9" r="4"/><circle cx="23" cy="23" r="4"/><path d="M26 6L6 26"/></svg>
+          <small>Процент побед</small></div><b id="winrate">—</b></div>
+      </div>
+      <div class="section-title"><h2>АКТИВНАЯ ДУЭЛЬ</h2><span>LIVE</span></div>
+      <div class="empty" id="active-duel"><strong>Загрузка…</strong>Проверяем активный матч.</div>
+      <div class="section-title"><h2>ПОСЛЕДНИЕ МАТЧИ</h2><span>HISTORY</span></div>
+      <div class="list" id="recent-matches"><div class="empty"><strong>Загрузка истории…</strong></div></div>
+    </section>
+
+    <section id="view-matches" class="view" hidden>
+      <div class="eyebrow">MATCH CENTER</div>
+      <div class="section-title"><h2>АКТИВНАЯ ДУЭЛЬ</h2><span>LIVE</span></div>
+      <div class="empty" id="matches-active"><strong>Загрузка…</strong></div>
+      <div class="section-title"><h2>ИСТОРИЯ МАТЧЕЙ</h2><span>LAST 20</span></div>
+      <div class="list" id="matches-history"><div class="empty"><strong>Загрузка истории…</strong></div></div>
+    </section>
+
+    <section id="view-rating" class="view" hidden>
+      <div class="eyebrow">COMPETITIVE RANKING</div>
+      <div class="section-title"><h2>ЛИДЕРБОРД</h2><span>TOP 50</span></div>
+      <div class="empty" id="my-place"><strong>Твоя позиция</strong>Загрузка рейтинга…</div>
+      <div class="list" id="leaderboard-list" style="margin-top:10px"></div>
+    </section>
+
+    <nav>
+      <button class="navitem active" type="button" data-tab="profile"><i>◈</i>Профиль</button>
+      <button class="navitem" type="button" data-tab="matches"><i>⚔</i>Матчи</button>
+      <button class="navitem" type="button" data-tab="rating"><i>♛</i>Рейтинг</button>
+    </nav>
+    <div class="api-note" id="api-status">Подключение к FACEIT API…</div>
+    <div class="foot">VORTEX <span>ESPORTS</span><small>UNOFFICIAL COMMUNITY PROJECT</small></div>
+  </main>
+
+  <script>
+    (() => {
+      const tg = window.Telegram?.WebApp;
+      const apiBase = (window.FACEIT_API_BASE || "").replace(/\/$/, "");
+      const $ = (id) => document.getElementById(id);
+      const status = $("api-status");
+
+      if (tg) {
+        tg.ready();
+        tg.expand();
+        try { tg.setHeaderColor("#15131f"); tg.setBackgroundColor("#15131f"); } catch (_) {}
+        const previewUser = tg.initDataUnsafe?.user;
+        if (previewUser) {
+          $("player-name").textContent = [previewUser.first_name, previewUser.last_name].filter(Boolean).join(" ") || previewUser.username || "Игрок";
+          $("player-id").textContent = previewUser.username ? "@" + previewUser.username : "Telegram";
+        }
+      } else {
+        $("player-name").textContent = "Предпросмотр Mini App";
+        $("player-id").textContent = "Открой приложение через Telegram";
+      }
+
+      const resultText = (result) => ({
+        win: "ПОБЕДА", loss: "ПОРАЖЕНИЕ", draw: "НИЧЬЯ",
+        cancelled: "ОТМЕНЁН", unknown: "МАТЧ"
+      }[result] || "МАТЧ");
+
+      function showEmpty(element, heading, description) {
+        element.replaceChildren();
+        const strong = document.createElement("strong");
+        strong.textContent = heading;
+        element.append(strong, document.createTextNode(description || ""));
+        element.className = "empty";
+      }
+
+      function matchCard(item) {
+        const card = document.createElement("div");
+        card.className = "rowcard";
+        const left = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = "#" + item.match_id + " · " + resultText(item.result);
+        const detail = document.createElement("small");
+        detail.textContent = "Противник: " + (item.opponent || "Игрок") + " · Счёт: " + (item.score || "—");
+        left.append(title, detail);
+        const right = document.createElement("div");
+        right.className = "rowvalue " + (item.elo_change > 0 ? "positive" : item.elo_change < 0 ? "negative" : "");
+        right.textContent = item.result === "cancelled" ? "—" : (item.elo_change > 0 ? "+" : "") + item.elo_change + " ELO";
+        card.append(left, right);
+        return card;
+      }
+
+      function renderHistory(target, history) {
+        target.replaceChildren();
+        if (!history?.length) {
+          showEmpty(target, "Матчей пока нет", "Завершённые матчи появятся здесь.");
+          return;
+        }
+        history.forEach(item => target.append(matchCard(item)));
+      }
+
+      function renderActive(target, match) {
+        if (!match) {
+          showEmpty(target, "Нет активной дуэли", "Когда начнётся матч, он появится здесь.");
+          return;
+        }
+        target.className = "rowcard";
+        target.replaceChildren();
+        const left = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = "Матч #" + match.match_id + " · " + (match.ranked ? "Рейтинговый" : "Обычный");
+        const detail = document.createElement("small");
+        detail.textContent = "Противник: " + match.opponent + " · " + match.region + " · " + match.map;
+        left.append(title, detail);
+        const right = document.createElement("div");
+        right.className = "rowvalue";
+        right.textContent = match.status === "active" ? "В ИГРЕ" : "ОЖИДАНИЕ";
+        target.append(left, right);
+      }
+
+      async function api(path) {
+        if (!apiBase) throw new Error("API_NOT_CONFIGURED");
+        if (!tg?.initData) throw new Error("OPEN_IN_TELEGRAM");
+        const response = await fetch(apiBase + path, {
+          headers: { "Authorization": "tma " + tg.initData, "Accept": "application/json" },
+          cache: "no-store"
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const error = new Error(data.error || "API_ERROR");
+          error.status = response.status;
+          throw error;
+        }
+        return data;
+      }
+
+      function showApiError(error) {
+        if (error.message === "API_NOT_CONFIGURED") {
+          status.textContent = "Осталось указать адрес Render API.";
+        } else if (error.message === "OPEN_IN_TELEGRAM") {
+          status.textContent = "Открой Mini App через Telegram.";
+        } else if (error.status === 404) {
+          status.textContent = "Аккаунт не зарегистрирован в FACEIT-боте.";
+          $("player-name").textContent = "Нет регистрации";
+        } else if (error.status === 403) {
+          status.textContent = "Доступ к FACEIT ограничен.";
+        } else if (error.status === 401) {
+          status.textContent = "Telegram не подтвердил авторизацию. Перезапусти Mini App.";
+        } else {
+          status.textContent = "Не удалось подключиться к FACEIT API.";
+        }
+      }
+
+
+      /* ===== VORTEX visual helpers (display only) ===== */
+      const LVL_MIN = [0, 801, 951, 1101, 1251, 1401, 1551, 1701, 1851, 2001];
+      const LVL_RGB = {1:[154,160,170],2:[61,220,132],3:[61,220,132],4:[255,210,63],5:[255,210,63],6:[255,210,63],7:[255,210,63],8:[255,138,31],9:[255,138,31],10:[255,45,61]};
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+      const ringEl = $("ring");
+      const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let arcToken = 0;
+
+      function setAvatar(url, name) {
+        const box = $("avatar-inner");
+        box.replaceChildren();
+        const initial = (String(name || "V").trim()[0] || "V").toUpperCase();
+        const fallback = () => { box.replaceChildren(); const s = document.createElement("span"); s.textContent = initial; box.append(s); };
+        if (!url) { fallback(); return; }
+        const img = new Image();
+        img.alt = "";
+        img.referrerPolicy = "no-referrer";
+        img.onerror = fallback;
+        img.src = url;
+        box.append(img);
+      }
+
+      function levelInfo(p) {
+        const elo = Number(p.elo) || 0;
+        let lvl = Number(p.level) || 0;
+        if (!lvl) { lvl = 1; LVL_MIN.forEach((m, i) => { if (elo >= m) lvl = i + 1; }); }
+        lvl = clamp(Math.round(lvl), 1, 10);
+        let pct = 100;
+        if (lvl < 10) pct = clamp(Math.round((elo - LVL_MIN[lvl - 1]) / (LVL_MIN[lvl] - LVL_MIN[lvl - 1]) * 100), 0, 100);
+        return { lvl, pct };
+      }
+
+      function paintArc(deg, full) {
+        const f = full ? 28 * clamp((360 - deg) / 40, 0, 1) : Math.min(28, deg * 0.45);
+        ringEl.style.setProperty("--a", deg.toFixed(2) + "deg");
+        ringEl.style.setProperty("--f", f.toFixed(2) + "deg");
+      }
+
+      function animateArc(pct) {
+        const target = clamp(pct, 0, 100) / 100 * 360;
+        const full = target >= 359;
+        const token = ++arcToken;
+        if (reduceMotion) { paintArc(target, full); return; }
+        paintArc(0, full);
+        const start = performance.now(), dur = 1500;
+        const step = (now) => {
+          if (token !== arcToken) return;
+          const t = clamp((now - start) / dur, 0, 1);
+          const e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2;
+          paintArc(target * e, full);
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(() => requestAnimationFrame(step));
+      }
+
+      function applyVortexProfile(p) {
+        const elo = Number(p.elo);
+        $("rating").textContent = Number.isFinite(elo) ? elo.toLocaleString("ru-RU") : p.elo;
+        const wins = Number(p.wins), rate = Number(p.win_rate);
+        let matches = Number(p.matches ?? p.total_matches);
+        let losses = Number(p.losses);
+        if (!Number.isFinite(matches)) {
+          if (Number.isFinite(losses) && Number.isFinite(wins)) matches = wins + losses;
+          else if (Number.isFinite(wins) && Number.isFinite(rate) && rate > 0) matches = Math.round(wins * 100 / rate);
+        }
+        if (!Number.isFinite(losses) && Number.isFinite(matches) && Number.isFinite(wins)) losses = Math.max(0, matches - wins);
+        $("matches").textContent = Number.isFinite(matches) ? matches : "—";
+        $("losses").textContent = Number.isFinite(losses) ? losses : "—";
+
+        const { lvl, pct } = levelInfo(p);
+        const rgb = LVL_RGB[lvl];
+        ringEl.style.setProperty("--lc", "rgb(" + rgb.join(",") + ")");
+        ringEl.style.setProperty("--lcr", rgb.join(","));
+        const card = document.querySelector(".profile");
+        card.style.setProperty("--lc", "rgb(" + rgb.join(",") + ")");
+        $("lvl-num").textContent = lvl;
+        $("lvl-label").textContent = "LEVEL " + lvl;
+        $("lvl-next").textContent = lvl >= 10 ? "NEXT: MAX LEVEL" : "NEXT: LEVEL " + (lvl + 1);
+        $("prog-label").textContent = pct + "% ДО СЛЕДУЮЩЕГО LVL";
+        setAvatar(p.avatar || p.avatar_url || tg?.initDataUnsafe?.user?.photo_url, p.nickname);
+        requestAnimationFrame(() => requestAnimationFrame(() => { $("prog-fill").style.width = pct + "%"; }));
+        animateArc(pct);
+      }
+
+      async function loadProfile() {
+        try {
+          const data = await api("/api/me");
+          const p = data.profile;
+          $("player-name").textContent = p.nickname;
+          $("player-id").textContent = p.faceit_id ? "FACEIT ID: " + p.faceit_id : "Игрок FACEIT";
+          $("faceit-id").textContent = "PLAYER";
+          $("rating").textContent = p.elo;
+          $("wins").textContent = p.wins;
+          $("winrate").textContent = p.win_rate + "%";
+          applyVortexProfile(p);
+          renderActive($("active-duel"), data.active_match);
+          renderHistory($("recent-matches"), data.recent_matches);
+          status.textContent = "Данные синхронизированы с FACEIT.";
+        } catch (error) {
+          showApiError(error);
+        }
+      }
+
+      async function loadMatches() {
+        try {
+          const data = await api("/api/matches");
+          renderActive($("matches-active"), data.active);
+          renderHistory($("matches-history"), data.history);
+        } catch (error) {
+          showApiError(error);
+        }
+      }
+
+      async function loadRating() {
+        try {
+          const data = await api("/api/leaderboard");
+          $("my-place").replaceChildren();
+          const strong = document.createElement("strong");
+          strong.textContent = data.my_place ? "ТВОЯ ПОЗИЦИЯ: #" + data.my_place : "ТВОЯ ПОЗИЦИЯ: —";
+          $("my-place").append(strong, document.createTextNode("Текущая позиция в рейтинге."));
+          $("my-place").className = "empty";
+          const list = $("leaderboard-list");
+          list.replaceChildren();
+          data.players.forEach(player => {
+            const card = document.createElement("div");
+            card.className = "rowcard";
+            const left = document.createElement("div");
+            const name = document.createElement("strong");
+            name.textContent = "#" + player.place + " · " + player.nickname;
+            const detail = document.createElement("small");
+            detail.textContent = player.wins + " побед · " + player.matches + " матчей";
+            left.append(name, detail);
+            const elo = document.createElement("div");
+            elo.className = "rowvalue";
+            elo.textContent = player.elo + " ELO";
+            card.append(left, elo);
+            list.append(card);
+          });
+          if (!data.players.length) showEmpty(list, "Рейтинг пока пуст", "Игроки появятся после регистрации.");
+        } catch (error) {
+          showApiError(error);
+        }
+      }
+
+      document.querySelectorAll("[data-tab]").forEach(button => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("[data-tab]").forEach(item => item.classList.toggle("active", item === button));
+          document.querySelectorAll(".view").forEach(view => view.hidden = view.id !== "view-" + button.dataset.tab);
+          if (button.dataset.tab === "matches") loadMatches();
+          if (button.dataset.tab === "rating") loadRating();
+        });
+      });
+
+      setAvatar(tg?.initDataUnsafe?.user?.photo_url, $("player-name").textContent);
+      loadProfile();
+    })();
+  </script>
+</body>
+</html>
