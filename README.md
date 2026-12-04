@@ -1,18 +1,12 @@
-# FACEIT Mini App
+# VORTEX Mini App
 
-Frontend for the Knife Mode FACEIT Telegram Mini App.
+Основной репозиторий сайта VORTEX Mini App. Здесь хранится актуальная версия frontend и ведётся дальнейшая разработка интерфейса.
 
-## Hosting
-This is a static frontend intended for GitHub Pages:
-`https://sleepingluks.github.io/faceit-mini-app/`
+- **Frontend:** GitHub Pages
+- **API:** Render API
+- **Авторизация:** Telegram WebApp initData
 
-## Current state
-- Responsive dark red/black interface.
-- Telegram WebApp SDK loaded.
-- Telegram WebApp initialization and basic user display.
-- Profile statistics, active duels, match history and leaderboard are UI placeholders.
+Не размещайте токены, пароли и другие секреты в этом репозитории.
 
-## Security and backend
-The browser must never receive the Telegram bot token or database credentials. Before showing account data, the backend must validate Telegram WebApp `initData` using the bot token stored in Render environment variables. Do not trust `initDataUnsafe` for authentication.
-
-The next integration step is to connect this frontend to a protected API served by the existing bot/backend on Render, using the existing Aiven PostgreSQL database.
+## GitHub Pages
+В Settings → Pages выберите Deploy from a branch, ветка `main`, папка `/ (root)`.

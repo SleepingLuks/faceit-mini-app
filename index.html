@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
   <meta name="theme-color" content="#15131f">
   <title>VORTEX Esports</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,14 +14,14 @@
     :root{color-scheme:dark;--bg:#16142a;--panel:rgba(31,28,52,.66);--line:rgba(125,105,195,.28);--muted:#8f8bad;--white:#f1eff9;--violet:#7a4fc0;--lc:#8f86b8;--lcr:143,134,184;--a:0deg;--f:0deg}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     html{background:var(--bg)}
-    body{margin:0;background:radial-gradient(ellipse 90% 55% at 50% 0,#221d40 0,transparent 70%),radial-gradient(ellipse 80% 50% at 50% 100%,#1d1838 0,transparent 70%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+    body{position:fixed;inset:0;width:100%;height:var(--tg-stable-height,100vh);min-height:0;margin:0;overflow:hidden;background:radial-gradient(ellipse 90% 55% at 50% 0,#221d40 0,transparent 70%),radial-gradient(ellipse 80% 50% at 50% 100%,#1d1838 0,transparent 70%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
     /* crystal facets */
     .bg{position:fixed;z-index:0;pointer-events:none}
     .bg svg{display:block;width:100%;height:auto}
     .bg-tr{top:0;right:0;width:min(80vw,640px);-webkit-mask-image:radial-gradient(ellipse 88% 92% at 100% 0,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 88% 92% at 100% 0,#000 30%,transparent 100%)}
     .bg-bl{left:0;bottom:0;width:min(70vw,520px);-webkit-mask-image:radial-gradient(ellipse 90% 90% at 0 100%,#000 28%,transparent 100%);mask-image:radial-gradient(ellipse 90% 90% at 0 100%,#000 28%,transparent 100%)}
     .bg-br{right:0;bottom:0;width:min(60vw,440px);opacity:.55;-webkit-mask-image:radial-gradient(ellipse 90% 90% at 100% 100%,#000 25%,transparent 100%);mask-image:radial-gradient(ellipse 90% 90% at 100% 100%,#000 25%,transparent 100%)}
-    .wrap{position:relative;z-index:1;width:min(100%,1000px);margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+    .wrap{position:relative;z-index:1;width:min(100%,1000px);height:100%;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
     /* header */
     header{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgba(140,120,205,.18)}
     .brand{display:flex;align-items:center;gap:10px;min-width:0}
@@ -30,11 +30,22 @@
     .brand-text b{display:block;font-size:26px;font-weight:800;letter-spacing:.01em;color:#aaa6c7}
     .brand-text span{display:block;font-size:19px;font-weight:800;color:#6f4fa8;margin-top:2px}
     .tagline{display:none;align-self:stretch;align-items:center;border-left:1px solid rgba(140,125,200,.3);padding-left:22px;margin-left:8px;color:#5f6b98;font-weight:700;letter-spacing:.07em;font-size:14px}
-    .status{margin-left:auto;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:16px;background:rgba(36,48,68,.55);border:1px solid rgba(80,125,145,.38);color:#3fd9a8;font-weight:800;letter-spacing:.08em;font-size:12px;white-space:nowrap}
-    .status i{width:10px;height:10px;border-radius:50%;background:#2fe36b;box-shadow:0 0 9px #2fe36b}
+    .status{margin-left:auto;position:relative;isolation:isolate;display:flex;cursor:pointer;align-items:center;gap:9px;padding:9px 14px;border-radius:16px;background:rgba(48,31,51,.58);border:1px solid rgba(255,103,126,.3);color:#ff7890;font-weight:800;letter-spacing:.12em;font-size:12px;white-space:nowrap;overflow:hidden;transition:color .55s ease,background .55s ease,border-color .55s ease,box-shadow .55s ease;box-shadow:inset 0 0 14px rgba(255,80,110,.06)}
+    .status i{position:relative;z-index:2;width:9px;height:9px;flex:none;border-radius:50%;background:#ff607b;box-shadow:0 0 9px #ff607b;transition:background .4s ease,box-shadow .4s ease,transform .4s ease}
+    .status-label{position:relative;z-index:2;display:inline-block;width:58px;text-align:center;line-height:1.15em;opacity:1}
+    .status.is-fading .status-label{animation:status-text-fade 1.05s ease-in-out forwards}
+    .status{background-color:rgba(48,31,51,.58);transition:color .95s ease,background-color 1.15s ease,border-color 1.15s ease,box-shadow 1.15s ease}.status:before{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(63,217,168,.2),rgba(63,217,168,.12));transform:scaleX(0);transform-origin:left center;transition:transform 1.25s cubic-bezier(.2,.75,.25,1);pointer-events:none}
+    .status.is-online{color:#3fd9a8;background-color:rgba(26,57,54,.58);border-color:rgba(63,217,168,.55);box-shadow:0 0 20px rgba(63,217,168,.16),inset 0 0 14px rgba(63,217,168,.1)}.status.is-online:before{transform:scaleX(1)}.status.is-online .status-label{color:#ff7890;transition:color .45s ease}.status.is-online.is-label-online .status-label{color:#3fd9a8;transition:none!important;animation:none!important}
+    .status.is-online i{background:#2fe3a0;box-shadow:0 0 9px #2fe3a0,0 0 18px rgba(47,227,160,.65);transform:scale(1.12)}
+    .status.is-connecting i{animation:status-dot-blink .82s ease-in-out 2}
+    @keyframes status-dot-blink{0%,100%{opacity:.2;background:#2fe3a0;box-shadow:0 0 3px rgba(47,227,160,.25);transform:scale(.72)}50%{opacity:1;background:#2fe3a0;box-shadow:0 0 13px #2fe3a0,0 0 25px rgba(47,227,160,.9);transform:scale(1.38)}}
+    @keyframes status-text-fade{0%{opacity:1;filter:blur(0)}55%{opacity:.38;filter:blur(1.5px)}100%{opacity:0;filter:blur(3px)}}
+    @media(prefers-reduced-motion:reduce){.status,.status i,.status-label{transition:none}}
     /* profile card */
     .profile{position:relative;display:grid;grid-template-columns:68px minmax(0,1fr) 84px;grid-template-areas:"avatar info ring" "bar bar bar";gap:14px;align-items:center;padding:16px;border-radius:22px;background:linear-gradient(120deg,rgba(33,30,54,.84),rgba(24,22,42,.76));box-shadow:0 0 30px rgba(110,70,200,.15);margin-bottom:12px}
-    .profile:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(90deg,#46608f 0,#6b45b8 35%,#b266c9 72%,#c9a6f2 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;opacity:.85}
+    .profile:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(115deg,#34304f 0%,#6351a0 22%,var(--lc,#8f86b8) 48%,#4c8290 72%,#34304f 100%);background-size:300% 300%;animation:profile-gradient-flow 34s ease-in-out infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;opacity:.9}
+     @keyframes profile-gradient-flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+     @media(prefers-reduced-motion:reduce){.profile:before{animation:none}}
     .avatar{grid-area:avatar;width:68px;height:68px;border-radius:50%;padding:3px;background:linear-gradient(145deg,#9a6cf0,#3a2a78);box-shadow:0 0 0 3px rgba(120,80,210,.16),0 0 22px rgba(130,80,230,.45)}
     #avatar-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#1c2bd0,#0a0e50);display:grid;place-items:center}
     #avatar-inner img{width:100%;height:100%;object-fit:cover;display:block}
@@ -44,20 +55,21 @@
     .tag{font-size:9px;font-weight:800;letter-spacing:.14em;color:#b99cf5;border:1px solid rgba(150,115,230,.4);border-radius:99px;padding:3px 8px;flex:none}
     .hint{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
     .player{font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
-    .elo-pill{display:inline-block;margin-top:8px;padding:5px 13px;border-radius:99px;border:1px solid rgba(140,110,215,.3);background:rgba(38,32,62,.62);font-weight:800;font-size:15px;white-space:nowrap;background-image:linear-gradient(90deg,#8a50d4,#d0466e);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
-    .elo-pill:before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(38,32,62,.62);z-index:-1}
+    .elo-pill{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;margin-top:8px;padding:5px 13px;border-radius:99px;border:1px solid rgba(140,110,215,.3);background:rgba(38,32,62,.62);font-weight:800;font-size:15px;line-height:1;white-space:nowrap;color:#c7b6e8;position:relative}
+    .elo-gradient-text{display:inline-block;flex:none;font:inherit;line-height:1;letter-spacing:-.025em;background-image:linear-gradient(100deg,#c4a0ff 0%,var(--elo-level-color,#8f86b8) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 5px rgba(160,120,230,.28))}
+    .elo-pill:before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(190,155,245,.08);pointer-events:none}
     .prog{grid-area:bar}
     .prog-label{font-size:11px;color:#9b97b9;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
     .bar{height:18px;border-radius:99px;padding:3px;background:rgba(18,15,32,.9);border:2px solid rgba(195,155,255,.55);box-shadow:0 0 14px rgba(150,100,255,.38),inset 0 0 8px rgba(0,0,0,.5)}
-    .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5a3aa6,#a33a8c 58%,var(--lc));transition:width 1.4s cubic-bezier(.22,.8,.25,1)}
+    .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#6540a8 0%,#9560d0 42%,var(--lc,#8f86b8) 100%);box-shadow:0 0 9px var(--lc,#8f86b8);transition:width 1.4s cubic-bezier(.22,.8,.25,1);will-change:width}
     /* level ring */
     .ringwrap{grid-area:ring;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
     .ring{--rs:76px;--rt:8px;position:relative;width:var(--rs);height:var(--rs);flex:none}
     .ring .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(var(--lcr),.16),rgba(22,10,22,.92) 72%);box-shadow:0 0 calc(var(--rs)*.26) rgba(var(--lcr),.36),inset 0 0 calc(var(--rs)*.18) rgba(var(--lcr),.34)}
     .ring .track,.ring .arc,.ring .arcglow{position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - var(--rt) - 1px),#000 calc(100% - var(--rt)),#000 calc(100% - 1px),transparent 100%);mask:radial-gradient(circle closest-side,transparent calc(100% - var(--rt) - 1px),#000 calc(100% - var(--rt)),#000 calc(100% - 1px),transparent 100%)}
     .ring .track{background:rgba(var(--lcr),.2)}
-    .ring .arc,.ring .arcglow{background:conic-gradient(from 0deg,transparent 0deg,var(--lc) var(--f),var(--lc) calc(var(--a) - var(--f)),transparent var(--a),transparent 360deg)}
-    .ring .arcglow{filter:blur(calc(var(--rs)*.035));opacity:.95;transform:scale(1.02)}
+    .ring .arcglow{background:conic-gradient(from 180deg,transparent 0deg,transparent var(--s),rgba(var(--lcr),0) calc(var(--s) + 1deg),rgba(var(--lcr),.04) calc(var(--s) + 14deg),rgba(var(--lcr),.12) calc(var(--s) + 28deg),rgba(var(--lcr),.28) calc(var(--s) + 44deg),rgba(var(--lcr),.65) calc(var(--s) + 62deg),transparent calc(var(--s) + 72deg),transparent 360deg);filter:blur(calc(var(--rs)*.11));opacity:1;transform:scale(1.04)}
+    .ring .arc{background:conic-gradient(from 180deg,transparent 0deg,transparent var(--s),rgba(var(--lcr),0) calc(var(--s) + 1deg),rgba(var(--lcr),.06) calc(var(--s) + 14deg),rgba(var(--lcr),.18) calc(var(--s) + 28deg),rgba(var(--lcr),.42) calc(var(--s) + 44deg),var(--lc) calc(var(--s) + 62deg),var(--lc) calc(var(--a) - var(--e)),transparent calc(var(--a) - var(--e)),transparent 360deg)}
     .ring .num{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rs)*.36);color:var(--lc);text-shadow:0 0 calc(var(--rs)*.12) rgba(var(--lcr),.65)}
     .lvl{font-weight:800;font-size:12px;letter-spacing:.02em;color:var(--lc)}
     .next{font-size:9px;color:#8f8bad;font-weight:700;letter-spacing:.03em;white-space:nowrap;margin-top:-3px}
@@ -68,20 +80,37 @@
     .stat svg{width:30px;height:30px;flex:none;filter:drop-shadow(0 0 5px rgba(140,90,230,.35))}
     .stat small{color:#9b97b9;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;line-height:1.15}
     .stat b{font-size:32px;font-weight:800;color:var(--violet);letter-spacing:-.02em;line-height:1.1}
+    .number-reveal{opacity:0;animation:number-reveal 1.35s cubic-bezier(.2,.75,.25,1) forwards;will-change:opacity,transform,filter}
+    @keyframes number-reveal{0%{opacity:0;transform:translateY(9px);filter:blur(4px)}10%{filter:blur(3.96px)}20%{filter:blur(3.84px)}30%{filter:blur(3.66px)}40%{filter:blur(3.4px)}50%{filter:blur(3.08px)}60%{filter:blur(2.68px)}70%{filter:blur(2.2px)}80%{filter:blur(1.62px)}88%{filter:blur(1.08px)}94%{filter:blur(.58px)}98%{filter:blur(.2px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+    @media(prefers-reduced-motion:reduce){.number-reveal{animation:number-reveal .82s cubic-bezier(.2,.75,.25,1) forwards}}
     /* sections & lists */
     [hidden]{display:none!important}
     .eyebrow{color:#b99cf5;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin:6px 0 2px}
     .section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}.section-title h2{font-size:13px;margin:0;letter-spacing:.06em;color:#d9d5ee}.section-title span{font-size:10px;color:var(--muted);letter-spacing:.12em}
     .empty{background:var(--panel);border:1px dashed rgba(125,105,195,.4);border-radius:16px;padding:20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}.empty strong{display:block;color:#e2dff2;font-size:13px;margin-bottom:5px}
     .list{display:grid;gap:8px}
+    .leaderboard-search{display:block;position:relative;width:100%;margin:8px 0 20px}
+    .leaderboard-search:before{content:"⌕";position:absolute;left:14px;top:50%;transform:translateY(-54%);font-size:23px;line-height:1;color:#a995d7;pointer-events:none}
+    .leaderboard-search input{display:block;width:100%;height:46px;padding:0 15px 0 43px;border:1px solid rgba(145,119,205,.27);border-radius:15px;outline:none;background:linear-gradient(110deg,rgba(35,30,56,.88),rgba(25,23,43,.82));color:#eeeafa;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.025);transition:border-color .2s ease,box-shadow .2s ease}
+    .leaderboard-search input::placeholder{color:#827c9e;font-weight:500}
+    .leaderboard-search input:focus{border-color:rgba(174,140,245,.7);box-shadow:0 0 0 3px rgba(145,105,220,.12),0 0 18px rgba(130,90,210,.1)}
     .rowcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .rowcard.is-me{border-color:rgba(176,139,255,.72);background:linear-gradient(105deg,rgba(105,70,165,.28),rgba(34,29,54,.94));box-shadow:inset 3px 0 0 #b18cff,0 0 18px rgba(145,105,220,.14)}
+    .rowcard.is-me .rowvalue{color:#d6bcff}
+    .you-tag{display:inline-block;margin-left:7px;padding:2px 6px;border:1px solid rgba(190,157,255,.42);border-radius:6px;color:#d4baff;font-size:8px;letter-spacing:.08em;vertical-align:1px}
     .rowcard strong{display:block;font-size:12px}.rowcard small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
     .rowvalue{text-align:right;font-size:12px;font-weight:800;white-space:nowrap}.positive{color:#5fe0a0}.negative{color:#ff6e86}
     /* nav */
-    nav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;padding:8px;border-radius:20px;background:rgba(24,21,42,.82);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-    button.navitem{font-family:inherit;cursor:pointer;min-height:56px;border:1px solid transparent;background:transparent;border-radius:14px;padding:8px;text-align:center;color:#a9a5c6;font-size:11px;font-weight:700}
-    .navitem i{display:block;font-style:normal;font-size:18px;margin-bottom:4px}
-    .navitem.active{border-color:rgba(160,120,240,.55);background:linear-gradient(160deg,rgba(110,68,200,.38),rgba(60,36,110,.4));color:#fff;box-shadow:0 0 14px rgba(130,80,230,.25)}
+    nav{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(calc(100% - 32px),968px);margin:0;padding:8px;border-radius:20px;background:rgba(24,21,42,.9);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.28);isolation:isolate;overflow:hidden}
+    nav:before{content:"";position:absolute;z-index:0;top:8px;bottom:8px;left:8px;width:var(--indicator-width,calc((100% - 34px)/3));border:1px solid rgba(160,120,240,.55);border-radius:14px;background:linear-gradient(160deg,rgba(110,68,200,.46),rgba(60,36,110,.48));box-shadow:0 0 18px rgba(130,80,230,.28),inset 0 0 12px rgba(180,140,255,.08);transform:translateX(var(--indicator-offset,0px));transition:transform .32s cubic-bezier(.2,.85,.25,1),width .25s ease}nav:not(.indicator-ready):before{transition:none}
+    button.navitem{font-family:inherit;cursor:pointer;position:relative;z-index:1;min-width:0;min-height:56px;border:1px solid transparent;background:transparent;border-radius:14px;padding:8px 4px;text-align:center;color:#a9a5c6;font-size:11px;font-weight:700;transform:none;transition:color .18s ease,filter .18s ease;will-change:filter}
+    button.navitem:active{transform:none;filter:brightness(1.3)}
+    .navitem i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;line-height:22px;margin-bottom:4px;transform:translateY(0) scale(1);transition:transform .24s cubic-bezier(.2,.85,.25,1),text-shadow .2s ease}
+    .navitem .swords-icon svg{display:block;width:20px;height:20px;overflow:visible}
+    .navitem[data-tab="rating"] i{background:linear-gradient(135deg,#d9b7ff 0%,#a98be8 55%,#8d79d8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 4px rgba(169,139,232,.38))}
+    .navitem.active{border-color:transparent;background:transparent;color:#fff;transform:none;text-shadow:0 0 12px rgba(210,180,255,.45);filter:brightness(1.12)}
+    .navitem.active i{transform:translateY(-2px) scale(1.12);text-shadow:0 0 12px rgba(194,153,255,.8)}
+    .navitem:active i{transform:translateY(2px) scale(.94)}
     .api-note{font-size:10px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5}
     .foot{text-align:center;margin-top:18px;font-weight:800;font-size:19px;letter-spacing:.02em;color:#cbc8e0}.foot span{color:var(--violet)}.foot small{display:block;margin-top:6px;font-size:9px;font-weight:600;letter-spacing:.1em;color:#6d6a86}
     @media(min-width:420px){.stat b{font-size:36px}.player{font-size:23px}}
@@ -97,7 +126,6 @@
       .stat{padding:20px 22px;gap:12px}.stat svg{width:42px;height:42px}.stat small{font-size:15px}.stat b{font-size:48px}
       .foot{font-size:26px;margin-top:26px}
     }
-    @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 
   </style>
 </head>
@@ -116,12 +144,12 @@
           <polygon points="2,4 19,4 32,40 45,4 62,4 38,55 26,55" fill="url(#vg1)" stroke="#8576bd" stroke-width="1"/>
           <polygon points="21,7 27,7 32,24 37,7 43,7 34,45 30,45" fill="url(#vg2)" opacity=".95"/>
           <polygon points="2,4 19,4 26,24 14,12" fill="#fff" opacity=".12"/>
-          <line x1="32" y1="8" x2="32" y2="50" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>
+
         </svg></div>
         <div class="brand-text"><b>VORTEX</b><span>ESPORTS</span></div>
       </div>
       <div class="tagline">COMPETITIVE GAMING</div>
-      <div class="status"><i></i>ONLINE</div>
+      <div class="status" id="connection-status" role="status" aria-live="polite" tabindex="0" title="Обновить страницу" aria-label="Статус подключения. Нажмите, чтобы обновить страницу"><i></i><span class="status-label">OFFLINE</span></div>
     </header>
 
     <section id="view-profile" class="view">
@@ -130,7 +158,7 @@
         <div class="info">
           <div class="idline"><span class="tag" id="faceit-id">FACEIT</span><span class="hint" id="player-id">Подключаем Telegram…</span></div>
           <div class="player" id="player-name">Загрузка профиля</div>
-          <span class="elo-pill"><span id="rating">—</span> ELO</span>
+          <span class="elo-pill"><span id="rating-text" class="elo-gradient-text" aria-label="elo">— ELO</span></span>
         </div>
         <div class="prog">
           <div class="prog-label" id="prog-label">— ДО СЛЕДУЮЩЕГО LVL</div>
@@ -147,7 +175,7 @@
       </section>
       <div class="stats">
         <div class="stat"><div class="stat-top">
-          <svg viewBox="0 0 32 32" fill="none" stroke="url(#ig)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b48cf7"/><stop offset="1" stop-color="#7a4fc0"/></linearGradient></defs><path d="M6 6l14 14M26 6L12 20M18 24l4 4M22 22l5 5M14 24l-4 4M10 22l-5 5M6 6h5M26 6h-5"/></svg>
+          <svg viewBox="0 0 32 32" fill="none" stroke="url(#ig)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b48cf7"/><stop offset="1" stop-color="#7a4fc0"/></linearGradient></defs><g transform="translate(4 4) scale(1)"><path d="m13 19 6-6"/><path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5"/><path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="m5 14 4 4"/><path d="m5 21-2-2"/><path d="M7.5 16.5 4 20"/></g></svg>
           <small>Матчей</small></div><b id="matches">—</b></div>
         <div class="stat"><div class="stat-top">
           <svg viewBox="0 0 32 32" fill="url(#ig)"><path d="M3 10l6 5 7-9 7 9 6-5-3 15H6L3 10z"/><rect x="6" y="26" width="20" height="3" rx="1.2"/></svg>
@@ -176,13 +204,15 @@
     <section id="view-rating" class="view" hidden>
       <div class="eyebrow">COMPETITIVE RANKING</div>
       <div class="section-title"><h2>ЛИДЕРБОРД</h2><span>TOP 50</span></div>
-      <div class="empty" id="my-place"><strong>Твоя позиция</strong>Загрузка рейтинга…</div>
-      <div class="list" id="leaderboard-list" style="margin-top:10px"></div>
+      <label class="leaderboard-search" aria-label="Поиск игрока">
+        <input id="leaderboard-search" type="search" placeholder="Найти игрока..." autocomplete="off" spellcheck="false">
+      </label>
+      <div class="list" id="leaderboard-list" aria-live="polite"></div>
     </section>
 
     <nav>
-      <button class="navitem active" type="button" data-tab="profile"><i>◈</i>Профиль</button>
-      <button class="navitem" type="button" data-tab="matches"><i>⚔</i>Матчи</button>
+      <button class="navitem active" type="button" data-tab="profile"><i class="profile-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><defs><linearGradient id="profile-person-gradient" x1="4" y1="3" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#d9b7ff"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="#8d79d8"/></linearGradient></defs><circle cx="12" cy="7.4" r="3.35" fill="url(#profile-person-gradient)" fill-opacity=".2" stroke="url(#profile-person-gradient)" stroke-width="1.65"/><path d="M4.15 20.4c.48-4.12 3.45-6.65 7.85-6.65s7.37 2.53 7.85 6.65H4.15Z" fill="url(#profile-person-gradient)" fill-opacity=".17" stroke="url(#profile-person-gradient)" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.25 15.15c1.05.75 2.28 1.12 3.75 1.12s2.7-.37 3.75-1.12" stroke="url(#profile-person-gradient)" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/></svg></i>Профиль</button>
+      <button class="navitem" type="button" data-tab="matches"><i class="matches-clock-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><defs><linearGradient id="matches-clock-gradient" x1="4" y1="3" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#d9b7ff"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="#8d79d8"/></linearGradient></defs><circle cx="12" cy="12" r="8.65" fill="url(#matches-clock-gradient)" fill-opacity=".13" stroke="url(#matches-clock-gradient)" stroke-width="1.65"/><path d="M12 6.8v5.45l3.55 2.15" stroke="url(#matches-clock-gradient)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.1 2.9 6.6 4.4M15.9 2.9l1.5 1.5" stroke="url(#matches-clock-gradient)" stroke-width="1.45" stroke-linecap="round" opacity=".8"/></svg></i>Матчи</button>
       <button class="navitem" type="button" data-tab="rating"><i>♛</i>Рейтинг</button>
     </nav>
     <div class="api-note" id="api-status">Подключение к FACEIT API…</div>
@@ -195,14 +225,78 @@
       const apiBase = (window.FACEIT_API_BASE || "").replace(/\/$/, "");
       const $ = (id) => document.getElementById(id);
       const status = $("api-status");
-
+      const connectionStatus = $("connection-status");
+      const refreshPage = () => window.location.reload();
+      connectionStatus.addEventListener("click", refreshPage);
+      connectionStatus.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          refreshPage();
+        }
+      });
+      let connectionTimers = [];
+      function setConnectionState(online) {
+        const label = connectionStatus.querySelector(".status-label");
+        connectionTimers.forEach(clearTimeout);
+        connectionTimers = [];
+        connectionStatus.classList.remove("is-connecting", "is-fading", "is-online", "is-label-online");
+        if (!online) {
+          label.textContent = "OFFLINE";
+          return;
+        }
+        label.textContent = "OFFLINE";
+        connectionStatus.classList.add("is-connecting");
+        connectionTimers.push(setTimeout(() => {
+          connectionStatus.classList.remove("is-connecting");
+          connectionStatus.classList.add("is-online");
+          connectionTimers.push(setTimeout(() => {
+            connectionStatus.classList.add("is-fading");
+            connectionTimers.push(setTimeout(() => {
+              label.textContent = "";
+              connectionStatus.classList.remove("is-fading");
+              connectionStatus.classList.add("is-label-online");
+              const word = "ONLINE";
+              let position = 0;
+              const typeNext = () => {
+                if (position >= word.length) return;
+                label.textContent += word[position++];
+                connectionTimers.push(setTimeout(typeNext, 115));
+              };
+              typeNext();
+            }, 1100));
+          }, 120));
+        }, 1640));
+      }
+      // Каждый новый запуск страницы начинается с явного красного OFFLINE.
+      connectionStatus.classList.remove("is-connecting", "is-fading", "is-online", "is-label-online");
+      connectionStatus.querySelector(".status-label").textContent = "OFFLINE";
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+          setConnectionState(false);
+          matchesLoaded = false;
+          ratingLoaded = false;
+          loadProfile();
+          loadMatches();
+          loadRating();
+        }
+      });
       if (tg) {
         tg.ready();
         tg.expand();
+        const syncStableViewport = () => {
+          const stableHeight = Number(tg.viewportStableHeight);
+          if (Number.isFinite(stableHeight) && stableHeight > 0) {
+            document.documentElement.style.setProperty("--tg-stable-height", stableHeight + "px");
+            document.body.style.height = stableHeight + "px";
+          }
+        };
+        syncStableViewport();
+        try { tg.onEvent("viewportChanged", syncStableViewport); } catch (_) {}
         try { tg.setHeaderColor("#15131f"); tg.setBackgroundColor("#15131f"); } catch (_) {}
         const previewUser = tg.initDataUnsafe?.user;
         if (previewUser) {
-          $("player-name").textContent = [previewUser.first_name, previewUser.last_name].filter(Boolean).join(" ") || previewUser.username || "Игрок";
+          // Не показываем Telegram-имя как временную замену ника из FACEIT-бота.
+          // Имя игрока появится только после успешного ответа /api/me.
           $("player-id").textContent = previewUser.username ? "@" + previewUser.username : "Telegram";
         }
       } else {
@@ -234,7 +328,13 @@
         left.append(title, detail);
         const right = document.createElement("div");
         right.className = "rowvalue " + (item.elo_change > 0 ? "positive" : item.elo_change < 0 ? "negative" : "");
-        right.textContent = item.result === "cancelled" ? "—" : (item.elo_change > 0 ? "+" : "") + item.elo_change + " ELO";
+        right.textContent = item.result === "cancelled"
+          ? "—"
+          : item.award
+            ? item.award
+            : Number.isFinite(item.elo_change)
+              ? (item.elo_change > 0 ? "+" : "") + item.elo_change + " elo"
+              : "—";
         card.append(left, right);
         return card;
       }
@@ -248,22 +348,30 @@
         history.forEach(item => target.append(matchCard(item)));
       }
 
-      function renderActive(target, match) {
-        if (!match) {
-          showEmpty(target, "Нет активной дуэли", "Когда начнётся матч, он появится здесь.");
+      function renderActive(target, match, queue) {
+        if (!match && !queue) {
+          showEmpty(target, "Нет активной дуэли", "Когда начнётся матч или поиск, он появится здесь.");
           return;
         }
         target.className = "rowcard";
         target.replaceChildren();
         const left = document.createElement("div");
         const title = document.createElement("strong");
-        title.textContent = "Матч #" + match.match_id + " · " + (match.ranked ? "Рейтинговый" : "Обычный");
         const detail = document.createElement("small");
-        detail.textContent = "Противник: " + match.opponent + " · " + match.region + " · " + match.map;
-        left.append(title, detail);
         const right = document.createElement("div");
         right.className = "rowvalue";
-        right.textContent = match.status === "active" ? "В ИГРЕ" : "ОЖИДАНИЕ";
+
+        if (!match && queue) {
+          title.textContent = "ПОИСК СОПЕРНИКА";
+          detail.textContent = queue.mode_name + " · " + queue.players + " / " + queue.required + " игроков";
+          right.textContent = "ПОИСК";
+        } else {
+          title.textContent = "Матч #" + match.match_id + " · " + (match.ranked ? "Рейтинговый" : "Обычный");
+          detail.textContent = "Противник: " + match.opponent + " · " + match.region + " · " + match.map;
+          right.textContent = match.status === "active" ? "В ИГРЕ" : "ОЖИДАНИЕ";
+        }
+
+        left.append(title, detail);
         target.append(left, right);
       }
 
@@ -271,12 +379,15 @@
         if (!apiBase) throw new Error("API_NOT_CONFIGURED");
         if (!tg?.initData) throw new Error("OPEN_IN_TELEGRAM");
         const response = await fetch(apiBase + path, {
-          headers: { "Authorization": "tma " + tg.initData, "Accept": "application/json" },
+          headers: {
+            "X-Telegram-Init-Data": tg.initData,
+            "Accept": "application/json"
+          },
           cache: "no-store"
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-          const error = new Error(data.error || "API_ERROR");
+          const error = new Error(data.detail || data.error || "API_ERROR");
           error.status = response.status;
           throw error;
         }
@@ -285,11 +396,11 @@
 
       function showApiError(error) {
         if (error.message === "API_NOT_CONFIGURED") {
-          status.textContent = "Осталось указать адрес Render API.";
+          status.textContent = "Не указан адрес VORTEX API.";
         } else if (error.message === "OPEN_IN_TELEGRAM") {
           status.textContent = "Открой Mini App через Telegram.";
         } else if (error.status === 404) {
-          status.textContent = "Аккаунт не зарегистрирован в FACEIT-боте.";
+          status.textContent = "Аккаунт не зарегистрирован в BS VORTEX.";
           $("player-name").textContent = "Нет регистрации";
         } else if (error.status === 403) {
           status.textContent = "Доступ к FACEIT ограничен.";
@@ -303,10 +414,9 @@
 
       /* ===== VORTEX visual helpers (display only) ===== */
       const LVL_MIN = [0, 801, 951, 1101, 1251, 1401, 1551, 1701, 1851, 2001];
-      const LVL_RGB = {1:[154,160,170],2:[61,220,132],3:[61,220,132],4:[255,210,63],5:[255,210,63],6:[255,210,63],7:[255,210,63],8:[255,138,31],9:[255,138,31],10:[255,45,61]};
+      const LVL_RGB = {1:[154,157,168],2:[105,189,120],3:[82,199,165],4:[78,182,216],5:[86,142,232],6:[119,119,232],7:[152,112,223],8:[189,105,206],9:[225,123,85],10:[240,68,85]};
       const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
       const ringEl = $("ring");
-      const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       let arcToken = 0;
 
       function setAvatar(url, name) {
@@ -334,31 +444,49 @@
       }
 
       function paintArc(deg, full) {
-        const f = full ? 28 * clamp((360 - deg) / 40, 0, 1) : Math.min(28, deg * 0.45);
+        const startGap = 58;
+        const endGap = 28;
         ringEl.style.setProperty("--a", deg.toFixed(2) + "deg");
-        ringEl.style.setProperty("--f", f.toFixed(2) + "deg");
+        ringEl.style.setProperty("--s", startGap.toFixed(2) + "deg");
+        ringEl.style.setProperty("--e", endGap.toFixed(2) + "deg");
       }
 
       function animateArc(pct) {
-        const target = clamp(pct, 0, 100) / 100 * 360;
-        const full = target >= 359;
+        const startGap = 58;
+        const endGap = 28;
+        const lineStart = startGap + 15;
+        const visibleSpan = 360 - endGap - lineStart;
+        const fraction = clamp(pct, 0, 100) / 100;
+        const initial = lineStart + endGap;
+        const target = initial + visibleSpan * fraction;
         const token = ++arcToken;
-        if (reduceMotion) { paintArc(target, full); return; }
-        paintArc(0, full);
+        paintArc(initial);
         const start = performance.now(), dur = 1500;
         const step = (now) => {
           if (token !== arcToken) return;
           const t = clamp((now - start) / dur, 0, 1);
           const e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2;
-          paintArc(target * e, full);
+          paintArc(initial + (target - initial) * e);
           if (t < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(() => requestAnimationFrame(step));
       }
 
+      function revealNumericStats() {
+        const ids = ["rating-text", "wins", "winrate", "matches", "losses", "lvl-num", "prog-label", "lvl-label", "lvl-next"];
+        ids.forEach((id, index) => {
+          const element = $(id);
+          if (!element || !element.textContent.trim()) return;
+          element.classList.remove("number-reveal");
+          element.style.animationDelay = (index * 75) + "ms";
+          void element.offsetWidth;
+          element.classList.add("number-reveal");
+        });
+      }
+
       function applyVortexProfile(p) {
         const elo = Number(p.elo);
-        $("rating").textContent = Number.isFinite(elo) ? elo.toLocaleString("ru-RU") : p.elo;
+        $("rating-text").textContent = (Number.isFinite(elo) ? elo.toLocaleString("ru-RU") : p.elo) + " elo";
         const wins = Number(p.wins), rate = Number(p.win_rate);
         let matches = Number(p.matches ?? p.total_matches);
         let losses = Number(p.losses);
@@ -376,86 +504,184 @@
         ringEl.style.setProperty("--lcr", rgb.join(","));
         const card = document.querySelector(".profile");
         card.style.setProperty("--lc", "rgb(" + rgb.join(",") + ")");
+        document.querySelector(".elo-pill").style.setProperty("--elo-level-color", "rgb(" + rgb.join(",") + ")");
+        $("prog-fill").style.setProperty("--lc", "rgb(" + rgb.join(",") + ")");
         $("lvl-num").textContent = lvl;
         $("lvl-label").textContent = "LEVEL " + lvl;
         $("lvl-next").textContent = lvl >= 10 ? "NEXT: MAX LEVEL" : "NEXT: LEVEL " + (lvl + 1);
         $("prog-label").textContent = pct + "% ДО СЛЕДУЮЩЕГО LVL";
         setAvatar(p.avatar || p.avatar_url || tg?.initDataUnsafe?.user?.photo_url, p.nickname);
         requestAnimationFrame(() => requestAnimationFrame(() => { $("prog-fill").style.width = pct + "%"; }));
-        animateArc(pct);
+        animateArc(100);
+        revealNumericStats();
       }
 
       async function loadProfile() {
         try {
-          const data = await api("/api/me");
-          const p = data.profile;
+          const data = await api("/api/v1/me");
+          const player = data.player || {};
+          const rating = data.primary_rating || {};
+          const stats = data.stats || {};
+          const rank = rating.rank || {};
+
+          const p = {
+            nickname: player.bs_nickname || player.display_name || player.username || "Игрок",
+            faceit_id: player.bs_id,
+            elo: rating.elo ?? 1000,
+            wins: stats.wins ?? 0,
+            losses: stats.losses ?? 0,
+            matches: stats.games ?? 0,
+            win_rate: stats.win_rate ?? 0,
+            level: rank.level,
+            avatar: data.telegram?.photo_url
+          };
+
           $("player-name").textContent = p.nickname;
-          $("player-id").textContent = p.faceit_id ? "FACEIT ID: " + p.faceit_id : "Игрок FACEIT";
+          $("player-id").textContent = p.faceit_id ? "BS ID: " + p.faceit_id : "";
           $("faceit-id").textContent = "PLAYER";
-          $("rating").textContent = p.elo;
           $("wins").textContent = p.wins;
           $("winrate").textContent = p.win_rate + "%";
           applyVortexProfile(p);
-          renderActive($("active-duel"), data.active_match);
-          renderHistory($("recent-matches"), data.recent_matches);
-          status.textContent = "Данные синхронизированы с FACEIT.";
+
+          const recent = (data.recent_matches || []).map(item => ({
+            match_id: item.id,
+            result: item.result,
+            opponent: "—",
+            score: item.score,
+            elo_change: null
+          }));
+          renderHistory($("recent-matches"), recent);
+          status.textContent = "Данные синхронизированы с BS VORTEX.";
+          setConnectionState(true);
         } catch (error) {
+          setConnectionState(false);
           showApiError(error);
         }
       }
 
+      let matchesLoaded = false;
+      let matchesLoading = false;
       async function loadMatches() {
+        if (matchesLoading) return;
+        matchesLoading = true;
         try {
-          const data = await api("/api/matches");
-          renderActive($("matches-active"), data.active);
+          const data = await api("/api/v1/matches");
+          renderActive($("active-duel"), data.active, data.queue);
+          renderActive($("matches-active"), data.active, data.queue);
           renderHistory($("matches-history"), data.history);
+          matchesLoaded = true;
         } catch (error) {
           showApiError(error);
+        } finally {
+          matchesLoading = false;
         }
       }
 
+      let ratingLoaded = false;
+      let ratingLoading = false;
+      let leaderboardPlayers = [];
+      const leaderboardSearch = $("leaderboard-search");
+      function renderLeaderboard() {
+        const list = $("leaderboard-list");
+        const query = leaderboardSearch.value.trim().toLocaleLowerCase("ru");
+        const filtered = leaderboardPlayers.filter(player =>
+          String(player.nickname ?? "").toLocaleLowerCase("ru").includes(query) ||
+          String(player.place ?? "").includes(query) ||
+          String(player.elo ?? "").includes(query)
+        );
+        list.replaceChildren();
+        filtered.forEach(player => {
+          const isMe = Number(player.place) === Number(leaderboardMyPlace);
+          const card = document.createElement("div");
+          card.className = "rowcard" + (isMe ? " is-me" : "");
+          const left = document.createElement("div");
+          const name = document.createElement("strong");
+          name.textContent = "#" + player.place + " · " + player.nickname;
+          if (isMe) {
+            const tag = document.createElement("span");
+            tag.className = "you-tag";
+            tag.textContent = "ЭТО ВЫ";
+            name.append(tag);
+          }
+          const detail = document.createElement("small");
+          detail.textContent = player.wins + " побед · " + player.matches + " матчей";
+          left.append(name, detail);
+          const elo = document.createElement("div");
+          elo.className = "rowvalue";
+          elo.textContent = player.elo + " elo";
+          card.append(left, elo);
+          list.append(card);
+        });
+        if (!filtered.length) {
+          if (leaderboardPlayers.length && query) showEmpty(list, "Ничего не найдено", "Попробуй изменить запрос.");
+          else showEmpty(list, "Рейтинг пока пуст", "Игроки появятся после регистрации.");
+        }
+      }
+      let leaderboardMyPlace = null;
+      leaderboardSearch.addEventListener("input", renderLeaderboard);
       async function loadRating() {
+        if (ratingLoaded || ratingLoading) return;
+        ratingLoading = true;
         try {
-          const data = await api("/api/leaderboard");
-          $("my-place").replaceChildren();
-          const strong = document.createElement("strong");
-          strong.textContent = data.my_place ? "ТВОЯ ПОЗИЦИЯ: #" + data.my_place : "ТВОЯ ПОЗИЦИЯ: —";
-          $("my-place").append(strong, document.createTextNode("Текущая позиция в рейтинге."));
-          $("my-place").className = "empty";
-          const list = $("leaderboard-list");
-          list.replaceChildren();
-          data.players.forEach(player => {
-            const card = document.createElement("div");
-            card.className = "rowcard";
-            const left = document.createElement("div");
-            const name = document.createElement("strong");
-            name.textContent = "#" + player.place + " · " + player.nickname;
-            const detail = document.createElement("small");
-            detail.textContent = player.wins + " побед · " + player.matches + " матчей";
-            left.append(name, detail);
-            const elo = document.createElement("div");
-            elo.className = "rowvalue";
-            elo.textContent = player.elo + " ELO";
-            card.append(left, elo);
-            list.append(card);
-          });
-          if (!data.players.length) showEmpty(list, "Рейтинг пока пуст", "Игроки появятся после регистрации.");
+          const data = await api("/api/v1/leaderboard");
+          leaderboardMyPlace = data.my_place ?? null;
+          leaderboardPlayers = Array.isArray(data.players) ? data.players : [];
+          renderLeaderboard();
+          ratingLoaded = true;
         } catch (error) {
           showApiError(error);
+        } finally {
+          ratingLoading = false;
         }
       }
 
-      document.querySelectorAll("[data-tab]").forEach(button => {
+      const nav = document.querySelector("nav");
+      const navButtons = [...document.querySelectorAll("[data-tab]")];
+      const validTabs = navButtons.map(button => button.dataset.tab);
+      let savedTab = "profile";
+      try {
+        const candidate = localStorage.getItem("vortex-active-tab");
+        if (validTabs.includes(candidate)) savedTab = candidate;
+      } catch (_) {}
+      let activeNavIndex = Math.max(0, validTabs.indexOf(savedTab));
+      navButtons.forEach((button, index) => {
+        const active = index === activeNavIndex;
+        button.classList.toggle("active", active);
+        const view = $("view-" + button.dataset.tab);
+        if (view) view.hidden = !active;
+      });
+      function syncNavIndicator(index = activeNavIndex) {
+        activeNavIndex = index;
+        const button = navButtons[index];
+        if (!button) return;
+        const navRect = nav.getBoundingClientRect();
+        const buttonRect = button.getBoundingClientRect();
+        const offset = buttonRect.left - navRect.left - nav.clientLeft - 8;
+        nav.style.setProperty("--indicator-offset", offset + "px");
+        nav.style.setProperty("--indicator-width", buttonRect.width + "px");
+      }
+      navButtons.forEach((button, index) => {
         button.addEventListener("click", () => {
+          // Переключаем содержимое синхронно по нажатию; анимация индикатора идёт отдельно.
           document.querySelectorAll("[data-tab]").forEach(item => item.classList.toggle("active", item === button));
           document.querySelectorAll(".view").forEach(view => view.hidden = view.id !== "view-" + button.dataset.tab);
+          try { localStorage.setItem("vortex-active-tab", button.dataset.tab); } catch (_) {}
           if (button.dataset.tab === "matches") loadMatches();
           if (button.dataset.tab === "rating") loadRating();
+          syncNavIndicator(index);
         });
       });
 
+      requestAnimationFrame(() => {
+        syncNavIndicator(activeNavIndex);
+        requestAnimationFrame(() => nav.classList.add("indicator-ready"));
+      });
+      window.addEventListener("resize", () => syncNavIndicator());
       setAvatar(tg?.initDataUnsafe?.user?.photo_url, $("player-name").textContent);
+      // Загружаем все разделы параллельно, не дожидаясь открытия вкладок.
       loadProfile();
+      loadMatches();
+      loadRating();
     })();
   </script>
 </body>
