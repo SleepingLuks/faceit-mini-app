@@ -1,12 +1,11 @@
-# VORTEX Mini App
+# VORTEX Mini App — clone
 
-Основной репозиторий сайта VORTEX Mini App. Здесь хранится актуальная версия frontend и ведётся дальнейшая разработка интерфейса.
+Копия интерфейса VORTEX FACEIT для Telegram Mini App.
 
-- **Frontend:** GitHub Pages
-- **API:** Render API
-- **Авторизация:** Telegram WebApp initData
+- Frontend: GitHub Pages (https://sleepingluks.github.io/faceit-mini-app/)
+- API: Render (https://faceit-block-strike-bot.onrender.com)
+- Авторизация: Telegram WebApp initData, проверка подписи на сервере.
 
-Не размещайте токены, пароли и другие секреты в этом репозитории.
+Публикация: Settings → Pages → Deploy from a branch → main → / (root).
 
-## GitHub Pages
-В Settings → Pages выберите Deploy from a branch, ветка `main`, папка `/ (root)`.
+Не добавляйте в репозиторий токены, пароли и другие секреты.
